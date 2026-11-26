@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.shikhiftekhar542_crypto.twa",
+    "sha256_cert_fingerprints": ["37:7A:B3:7B:91:23:65:F4:52:F9:C5:A3:AE:E8:C7:3F:7D:7B:C4:AB:57:8B:B7:A8:A8:ED:67:CF:F5:A6:BA:CB"]
+  }
+}]
