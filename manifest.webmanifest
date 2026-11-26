@@ -1,0 +1,19 @@
+{
+  "name": "Cricket Darshak 3D",
+  "short_name": "Cricket Darshak",
+  "description": "3D cricket stadium game: stadium jao, live match dekho, umpire, fielder ya cameraman bano.",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#061230",
+  "theme_color": "#061230",
+  "lang": "hi-IN",
+  "categories": ["games", "sports"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
