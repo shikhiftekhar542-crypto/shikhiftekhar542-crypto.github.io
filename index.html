@@ -2124,7 +2124,7 @@ function updateMatch(dt){
   switch(M.phase){
     case 'arrive':{M.t+=dt;const u=clamp(M.t/13,0,1),e=1-Math.pow(1-u,3);buses.forEach(b=>{b.g.position.z=330+(118-330)*e;if(u>=1)b.parked=true;});
       if(M.t>13.4&&!M.said){M.said=true;sayK('bus',['टीमें स्टेडियम पहुंच चुकी हैं! खिलाड़ी बस से उतर रहे हैं।','Teams stadium pahunch chuki hain! Khiladi bus se utar rahe hain.'],true);cheer(0.4,3);}
-      if(M.t>22&&!M.q.length){const all=[...fieldT().p,...M.bats,...ump].every(idle);if(all||M.t>80){startToss();}}
+      if(M.t>22&&!M.q.length){const all=[...fieldT().p,...M.bats,...ump].filter(h=>h!==fp()&&!(umpMode&&h===ump[0])).every(idle);if(all||M.t>80){startToss();}}
       break;}
     case 'reset':M.timer-=dt;if(M.ballBack&&M.timer<=0&&M.bats.every(h=>!h.userData.path.length)&&(M.bats[0].position.z<0)===(M.bats[1].position.z<0))fixEnds();if((M.setT||0)>15&&M.ballBack){[...M.order,...M.bats,...ump].forEach(h=>{const u=h.userData;if(h!==fp()&&!(umpMode&&h===ump[0])&&u.path.length&&!u.act){const q=u.path[u.path.length-1];h.position.x=q.x;h.position.z=q.z;u.path.length=0;u.moving=false;if(u.onArrive){const c=u.onArrive;u.onArrive=null;try{c();}catch(e){}}}});}if(!M.ballBack){M.backT+=dt;if(M.backT>(M.bbWait?16:5.5)&&B.mode!=='ret'){B.mode='';B.phys=false;B.held=M.order[0];M.ballBack=true;}}if(M.timer<=0&&M.ballBack&&!M.invader&&!M.danceCam&&!M.bbWait&&!M.replay&&!M.captTalk&&!M.captWait&&((M.setT=(M.setT||0)+dt)>12||M.order.every((h,i)=>i===0||h===fp()||!h.userData.path.length)&&(umpMode||!ump[0].userData.path.length))&&idle(M.order[0])&&M.bats.every(h=>idle(h)&&!(h.userData.act&&h.userData.act.fn===ACT.warmup))){if(!M.polished){M.polished=1;const bw=M.order[0];bw.userData.face=Math.PI;doAct(bw,'polish',1.5);}else startRunup();}break;
     case 'bowl':delivery(dt);break;
@@ -3137,11 +3137,42 @@ function sha256hex(s){const b=new TextEncoder().encode(s),K=[],H=[];let n=2,c=0;
   return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('');}
 
 function playerId(){if(!SV.pid){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let p='';for(let i=0;i<6;i++)p+=A[(Math.random()*A.length)|0];SV.pid=p;save();}return SV.pid;}
-function upiPay(coins,rs){const u=`upi://pay?pa=${encodeURIComponent(PAY_UPI)}&pn=${encodeURIComponent(PAY_NAME)}&am=${rs}.00&cu=INR&tn=${encodeURIComponent('CD '+coins+' sikke ID '+playerId())}`;try{location.href=u;}catch(e){}
-  setTimeout(()=>toast(`Payment ke baad screenshot + ID ${playerId()} Instagram @iftekhar0401 par bhejo, code milega`),1200);}
+
+/* ---- Razorpay se apne aap sikke (server: Cloudflare Worker cd-pay) ---- */
+const PAY_API='';
+function payModal(html){let m=$('payM');if(!m){m=document.createElement('div');m.id='payM';m.className='gmodal';document.body.appendChild(m);}m.innerHTML=`<div class="bx" style="width:min(440px,94vw);max-height:92vh;overflow:auto">${html}<button class="bt x" id="payX">Band karo</button></div>`;m.classList.add('on');$('payX').onclick=()=>{m.classList.remove('on');claimPay();};}
+async function rzBuy(coins,rs){payModal(`<h3>🪙 ${coins} sikke · ₹${rs}</h3><p style="opacity:.8">Payment page taiyaar ho raha hai…</p>`);
+  try{const d=await (await fetch(PAY_API+'/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pid:playerId(),pack:'p'+coins})})).json();
+    if(!d.url){payModal(`<h3>😕 Abhi payment nahi ho paya</h3><p>Thodi der baad try karo.</p>`);return;}
+    SV.plinks=(SV.plinks||[]).filter(x=>Date.now()-x.t<3*86400000).concat([{id:d.id,t:Date.now()}]).slice(-10);save();
+    payModal(`<h3>🪙 ${coins} sikke · ₹${rs}</h3><p style="margin:8px 0 14px;opacity:.9">Neeche button dabao, UPI / PhonePe / GPay se payment karo.<br><b>Payment ke baad game mein wapas aao</b> — sikke apne aap aa jaayenge.</p><a class="bt y" href="${d.url}" target="_blank" rel="noopener" style="display:block;text-decoration:none;font-size:18px">💳 ₹${rs} payment karo</a><p style="font-size:12px;opacity:.6;margin-top:10px">Surakshit payment: Razorpay · IFTEKHAR GAMES</p>`);
+    payPoll();}catch(e){payModal(`<h3>📶 Internet check karo</h3><p>Payment page nahi khula. Net chalu karke dobara try karo.</p>`);}}
+let payBusy=false,payPollT=0;
+async function claimPay(){if(!PAY_API||payBusy)return;const L=(SV.plinks||[]);if(!L.length)return;payBusy=true;
+  try{const d=await (await fetch(PAY_API+'/claim',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pid:playerId(),ids:L.map(x=>x.id)})})).json();
+    if(d.paid){SV.plDone=SV.plDone||[];let got=0;d.paid.forEach(p=>{if(!SV.plDone.includes(p.id)){SV.plDone.push(p.id);got+=p.coins;}});SV.plDone=SV.plDone.slice(-50);
+      const open=d.open||[];SV.plinks=L.filter(x=>open.includes(x.id)&&Date.now()-x.t<3*86400000);save();
+      if(got>0){addCoins(got,'sikke mile!');try{bigFlash('+'+got+' 🪙');}catch(e){}toast(`Payment mil gaya! ${got} sikke jud gaye 🎉`);const m=$('payM');if(m)m.classList.remove('on');try{renderMenu();}catch(e){}try{lbRefresh();}catch(e){}}}}catch(e){}payBusy=false;}
+function payPoll(){clearInterval(payPollT);const t0=Date.now();payPollT=setInterval(()=>{if(!(SV.plinks||[]).length||Date.now()-t0>30*60000){clearInterval(payPollT);return;}if(!document.hidden)claimPay();},15000);}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(claimPay,800);});
+setTimeout(()=>{claimPay();if((SV.plinks||[]).length)payPoll();},3000);
+function payCopy(t,btn){const done=()=>{if(btn){btn.textContent='✅ Copy ho gaya';setTimeout(()=>btn.textContent='📋 Copy',1500);}};
+  try{navigator.clipboard.writeText(t).then(done,()=>fb());}catch(e){fb();}
+  function fb(){const i=document.createElement('textarea');i.value=t;i.style.cssText='position:fixed;opacity:0';document.body.appendChild(i);i.select();try{document.execCommand('copy');done();}catch(e){}i.remove();}}
+function upiPay(coins,rs){const id=playerId(),note=`CD ${coins} sikke ID ${id}`;
+  payModal(`<h3>🪙 ${coins} sikke · ₹${rs}</h3>
+  <p style="text-align:left;margin:6px 0 10px;line-height:1.5">1️⃣ PhonePe / GPay / Paytm kholo → <b>"UPI ID se bhejo"</b> (To UPI ID)<br>2️⃣ Ye UPI ID daalo:</p>
+  <div style="display:flex;gap:6px;align-items:center;background:rgba(255,255,255,.08);border-radius:8px;padding:8px 10px;margin-bottom:8px"><b style="flex:1;text-align:left;font-size:16px;word-break:break-all">${PAY_UPI}</b><button class="bt g" id="cpU" style="width:auto;margin:0;padding:6px 10px">📋 Copy</button></div>
+  <p style="text-align:left;margin:4px 0">Naam dikhega: <b>${PAY_NAME}</b> · Rakam: <b>₹${rs}</b></p>
+  <p style="text-align:left;margin:8px 0 6px">3️⃣ Message / note mein ye likho:</p>
+  <div style="display:flex;gap:6px;align-items:center;background:rgba(255,255,255,.08);border-radius:8px;padding:8px 10px;margin-bottom:10px"><b style="flex:1;text-align:left">${note}</b><button class="bt g" id="cpN" style="width:auto;margin:0;padding:6px 10px">📋 Copy</button></div>
+  <p style="text-align:left;font-size:13px;opacity:.85">4️⃣ Payment ka screenshot Instagram <b>@iftekhar0401</b> par bhejo — wahan se link milega, link dabate hi sikke mil jaayenge. Aapki ID: <b>${id}</b></p>`);
+  $('cpU').onclick=e=>payCopy(PAY_UPI,e.target);$('cpN').onclick=e=>payCopy(note,e.target);}
 function redeemCode(raw){const c=String(raw||'').toUpperCase().replace(/\s+/g,'');if(!/^CD[16F]-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(c)){toast('Code galat hai — CD1-XXXX-XXXX jaisa likho');return;}
   const h=sha256hex(c).slice(0,20);SV.used=SV.used||[];if(SV.used.includes(h)){toast('Ye code pehle hi use ho chuka hai');return;}
   for(const k in COIN_H){if(COIN_H[k].includes(h)){SV.used.push(h);addCoins(+k,'sikke mile!');save();toast(`Shukriya! ${k} sikke mil gaye`);renderMenu();return;}}toast('Ye code sahi nahi hai');}
+/* link se code: ...github.io/#code=CD1-XXXX-XXXX → apne aap sikke */
+{const m=(location.hash+location.search).match(/code=([A-Za-z0-9-]+)/);if(m){try{history.replaceState(null,'',location.pathname);}catch(e){}setTimeout(()=>{redeemCode(m[1]);try{lbRefresh();}catch(e){}},1200);}}
 /* ---------- menu ---------- */
 const SHOP=[{k:'vip',n:'VIP Box pass',p:150,t:'pass',paid:1},{k:'shirt_black',n:'Kaali printed shirt',p:0,t:'shirt',v:'#131417'},{k:'shirt_blue',n:'India jersey (neeli)',p:50,t:'shirt',v:'#2f6bd0',paid:1},{k:'shirt_orange',n:'Kesariya shirt',p:40,t:'shirt',v:'#e87a1e',paid:1},{k:'shirt_white',n:'Safed shirt',p:30,t:'shirt',v:'#ececec',paid:1},
   {k:'cap',n:'India cap',p:30,t:'cap',v:'#1a3a7e',paid:1},{k:'glasses',n:'Kaala chashma',p:25,t:'glasses',paid:1},{k:'paint',n:'Gaal par tiranga',p:20,t:'paint',paid:1},{k:'shirt_red',n:'Laal jersey',p:150,t:'shirt',v:'#c62828',paid:1},{k:'shirt_purple',n:'Baingani jersey',p:200,t:'shirt',v:'#6a1b9a',paid:1},{k:'shirt_neon',n:'Neon jersey',p:350,t:'shirt',v:'#7cff3a',paid:1},
@@ -3156,7 +3187,7 @@ function renderMenu(){document.querySelectorAll('#mpTabs button').forEach(b=>b.c
   if(menuTab==='mission'){C.appendChild(el('h4',null,'Aaj ke mission'));SV.ms.forEach(m=>{const d=MPOOL.find(x=>x.k===m.k);if(!d)return;const r=el('div','mr');r.appendChild(el('b',null,d.t));const bar=el('div','pb');const f=el('i');f.style.width=(100*m.p/d.n)+'%';bar.appendChild(f);r.appendChild(bar);r.appendChild(el('span',null,m.done?'Poora':`${m.p}/${d.n} · ${d.r} sikke`));C.appendChild(r);});
     C.appendChild(el('p','mpNote','Mission roz badalte hain. Level: Naya Fan → Pakka Fan (250) → Superfan (700) → VIP Fan (1600).'));}
   else if(menuTab==='shop'){C.appendChild(el('h4',null,'Sikke kharido (UPI)'));C.appendChild(el('p','mpInfo',`Aapki Player ID: ${playerId()}  ·  Button dabao → UPI app khulega → pay karo → screenshot + ID Instagram @iftekhar0401 par bhejo → code milega`));
-    COIN_PACKS.forEach(([c,rs])=>{const r=el('div','mr row');r.appendChild(el('b',null,`${c} sikke`));const b=el('button',null,`₹${rs} UPI se do`);b.onclick=()=>upiPay(c,rs);r.appendChild(b);C.appendChild(r);});
+    COIN_PACKS.forEach(([c,rs])=>{const r=el('div','mr row');r.appendChild(el('b',null,`${c} sikke`));const b=el('button',null,`₹${rs} UPI se do`);b.onclick=()=>PAY_API?rzBuy(c,rs):upiPay(c,rs);if(PAY_API)b.textContent=`₹${rs} do`;r.appendChild(b);C.appendChild(r);});
     {const r=el('div','mr row');const inp=el('input');inp.placeholder='Code daalo: CD1-XXXX-XXXX';inp.style.cssText='flex:1;min-width:0;padding:8px;border-radius:8px;border:1px solid #555;background:#111;color:#fff;font-size:14px;text-transform:uppercase';const b=el('button',null,'Code lagao');b.onclick=()=>redeemCode(inp.value);r.appendChild(inp);r.appendChild(b);C.appendChild(r);}
     C.appendChild(el('p','mpInfo',`UPI app na khule to is UPI ID par pay karo: ${PAY_UPI}`));
     {const r=el('div','mr row');r.appendChild(el('b',null,spinAvail()?'🎁 Aaj ka free spin ready hai!':'🎁 Aaj ka spin ho gaya'));const b=el('button',null,'Spin');b.onclick=()=>{closeMenu();openSpin();};r.appendChild(b);C.appendChild(r);}

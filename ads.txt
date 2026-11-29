@@ -1,0 +1,28 @@
+# ===== CRICKET DARSHAK 3D — SPONSOR ADS =====
+# Is file ko badlo aur GitHub par upload karo — sabke game mein ad badal jayega.
+# '#' se shuru hone wali line sirf samjhane ke liye hai, game use padhta nahi.
+#
+# BOUNDARY BOARD (max 14):
+#   BOARD | likha hua naam | board ka rang | akshar ka rang | khatam tareekh
+#   Misaal:  BOARD | @rahul_shoes | #c62828 | #ffffff | 2026-12-06
+#
+# TV PAR LIKHA HUA AD (max 12):
+#   TV | bada naam | chhoti line | khatam tareekh
+#   Misaal:  TV | Sharma Sweets | Rajwada, Indore - 98xxxxxx | 2026-12-06
+#
+# TV PAR PHOTO WALA AD:
+#   Photo (jpg/png, aadi/landscape) isi repo mein upload karo, fir:
+#   TVIMG | photo-ka-naam.jpg | khatam tareekh
+#   Misaal:  TVIMG | sharma.jpg | 2026-12-06
+#
+# TUNNEL KI DEEWAR (gate se andar jaate waqt bade lightbox ad):
+#   WALL | bada naam | chhoti line | khatam tareekh
+#   WALLIMG | photo-ka-naam.jpg | khatam tareekh
+#   (TV wale ads bhi tunnel mein apne aap ghoomte hain)
+#
+# Tareekh hamesha  saal-mahina-din  (2026-12-06). Us din ke baad ad apne aap hat jayega.
+# Rang: #c62828 laal, #16306b neela, #14532d hara, #1d1f26 kaala, #e65100 naranji, #6a1b9a baingani
+#
+# ----- yahan se neeche apne ads likho -----
+BOARD | APNA AD YAHAN - DM @iftekhar0401 | #e65100 | #ffffff | 2027-12-31
+TV | Apna ad yahan lagwao! | Instagram par DM karo: @iftekhar0401 | 2027-12-31
