@@ -76,6 +76,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#06122b;color:#fff;fon
 #card{position:fixed;inset:0;z-index:20;display:none;background:rgba(0,0,0,.75);align-items:center;justify-content:center}#card.on{display:flex}#card .in{background:#0d2a6b;border-radius:16px;padding:10px;max-width:92vw;max-height:94vh;display:flex;flex-direction:column;gap:8px}#card img{max-height:72vh;max-width:86vw;border-radius:10px}#card .row{display:flex;gap:8px;justify-content:center}#card button{background:#f2c230;color:#0d2a6b;border:0;border-radius:10px;font:700 14px system-ui;padding:9px 14px}
 #reticle{left:50%;top:50%;width:36vw;height:36vh;transform:translate(-50%,-50%);border:2px solid rgba(255,255,255,.55);border-radius:6px;display:none}#reticle.on{display:block}
 #fab{position:fixed;z-index:3;left:50%;bottom:max(34px,calc(env(safe-area-inset-bottom) + 28px));transform:translateX(-50%);display:none;gap:6px}#fab.on{display:flex}
+#homeFab{position:fixed;z-index:6;left:max(10px,env(safe-area-inset-left));top:calc(max(6px,env(safe-area-inset-top)) + 58px);width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:rgba(13,42,107,.75);font-size:21px;display:none;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(0,0,0,.4);padding:0}#homeFab.on{display:flex}
 #fab button,#pred button{height:30px;border-radius:15px;border:1px solid rgba(255,255,255,.35);background:rgba(13,42,107,.6);color:#fff;font:600 11px Hind,sans-serif;padding:0 12px}
 #fab button.on{background:var(--yel);color:var(--blue)}
 #pred{position:fixed;z-index:3;left:50%;top:calc(max(5px,env(safe-area-inset-top)) + 46px);transform:translateX(-50%);display:none;gap:5px;align-items:center;background:rgba(0,0,0,.45);padding:4px 6px;border-radius:16px;font-size:11px;white-space:nowrap}#pred.on{display:flex}
@@ -338,7 +339,7 @@ body.cine #score{top:calc(6.5vh + 6px)}body.cine #bats{top:calc(6.5vh + 40px)}
 <div class="hud" id="reticle"></div><div id="pipF"><b>● TV LIVE</b></div><button id="bPip">📺 TV band</button><button id="rideSkip">Skip ⏭</button><button id="clipBtn">🎬 Clip save karo</button><button id="recBtn">⏺ Record</button>
 <div id="card"><div class="in"><img id="cardI" alt="Score card"><div class="row"><button id="cardShare">Share</button><button id="cardSave">Save</button><button id="cardX">Band</button></div></div></div>
 <input type="file" id="selfieIn" accept="image/*" capture="user" style="display:none"><input type="file" id="galIn" accept="image/*" style="display:none">
-<div id="fab"><button id="fWave">Wave</button><button id="fPoster">Poster</button><button id="fDhol">Dhol</button></div>
+<button id="homeFab" title="Home">🏠</button><div id="fab"><button id="fName">📣 Naam pukaro</button><button id="fWave">Wave</button><button id="fPoster">Poster</button><button id="fDhol">Dhol</button></div>
 <div id="quiz"><b>CRICKET QUIZ · +15 sikke</b><span id="qQ"></span><div class="qo" id="qO"></div><i><s id="qT"></s></i></div>
 <div id="pred"><span>Agli gend?</span><button data-k="run">Run</button><button data-k="four">Chauka</button><button data-k="six">Chhakka</button><button data-k="wkt">Wicket</button><button data-k="x" class="x" aria-label="Band">×</button></div>
 <div id="buy"><p id="buyT"></p><div id="buyB"></div></div>
@@ -1404,6 +1405,7 @@ const ACT={
   explain:x=>ps({a0x:-1.1+0.35*Math.sin(x*14),a0z:0.15,e0:-1.0+0.3*Math.sin(x*9),a1x:-0.5,a1z:-0.1,e1:-0.9,nx:0.08*Math.sin(x*7),ny:0.15*Math.sin(x*3),sx:0.06}),
   catchUp:()=>ps({a0x:-2.1,a1x:-2.1,a0z:0.28,a1z:-0.28,e0:-0.35,e1:-0.35,nx:-0.4}),
   celebrate:x=>{const j=Math.abs(Math.sin(x*14));return ps({hy:0.12*j,a0x:-2.9+0.2*Math.sin(x*30),a1x:-2.9-0.2*Math.sin(x*30),a0z:-0.25,a1z:0.25,e0:-0.1,e1:-0.1,l0x:-0.2*j,l1x:-0.2*j,k0:0.4*j,k1:0.4*j});},
+  waveFan:x=>{const j=sm(Math.min(1,x*4))*(1-sm(seg(x,0.82,1))),w=Math.sin(x*30);return ps({a0x:-2.75*j,a0z:(-0.2+0.32*w)*j,e0:-0.4*j,ny:0.06*w*j,sx:-0.04*j,a1x:-0.15*j});},
   clap:x=>{const c=Math.sin(x*60);return ps({a0x:-1.25,a1x:-1.25,a0z:0.25+0.18*c,a1z:-0.25-0.18*c,e0:-1.0,e1:-1.0});},
   sig4:x=>{const j=sm(Math.min(1,x*5))*(1-sm(seg(x,0.86,1)));return ps({a0z:-1.45*j,a0x:-0.6*Math.sin(x*16)*j,e0:-0.12,sx:0.04,ny:-0.25*j});},
   polish:x=>{const r=Math.sin(x*26);return ps({a0x:0.25+0.12*r,a0z:0.28,e0:-1.05-0.12*r,a1x:-0.25,a1z:-0.1,e1:-0.5,nx:0.42,sx:0.12});},
@@ -2207,7 +2209,7 @@ function updateRigs(dt){const k=1-Math.exp(-dt*3);
   let tg,fov;if(M.phase==='play'&&ball.visible){tg=ball.position;fov=M.outcome==='6'?36:28;}else if(M.phase==='bowl'||M.phase==='runup'){tg=V3(0,1,-2);fov=12;}else if(M.phase==='arrive'){tg=V3(0,2,20);fov=45;}else{tg=V3(0,1.5,0);fov=26;}
   if(M.phase==='toss'){tg=V3(0,1.3,2);fov=14;}else if(M.phase==='ceremony'){tg=V3(0,1.6,5);fov=20;}
   tvCam.position.set(0,21.5,72.5);tvAim.lerp(tg,k);tvCam.fov+=(fov-tvCam.fov)*(1-Math.exp(-dt*2));
-  const dc=M.danceCam;if(dc){const hp=dc.tg.position,n=Math.hypot(hp.x,hp.z)||1;tvCam.position.set(hp.x-hp.x/n*7,hp.y+3.2,hp.z-hp.z/n*7);tvCam.fov=26;tvCam.updateProjectionMatrix();tvCam.lookAt(hp.x,hp.y+1.1,hp.z);}
+  const dc=M.danceCam;if(dc){const hp=(dc.tg2&&dc.t>dc.sw?dc.tg2:dc.tg).position,n=Math.hypot(hp.x,hp.z)||1;tvCam.position.set(hp.x-hp.x/n*7,hp.y+3.2,hp.z-hp.z/n*7);tvCam.fov=26;tvCam.updateProjectionMatrix();tvCam.lookAt(hp.x,hp.y+1.1,hp.z);}
   else if(role==='camera'){const cp=Math.cos(P.pitch);tvCam.position.set(P.x,1.6,P.z);tvCam.fov=P.zoom;tvCam.updateProjectionMatrix();tvCam.lookAt(P.x+Math.sin(P.yaw)*cp,1.6+Math.sin(P.pitch),P.z+Math.cos(P.yaw)*cp);}
   else{tvCam.updateProjectionMatrix();tvCam.lookAt(tvAim);}
   const st=ball.visible?V3(ball.position.x*0.6,17,ball.position.z*0.6+7):V3(0,17,6);spider.position.lerp(st,1-Math.exp(-dt*1.2));spAim.lerp(ball.visible?ball.position:V3(0,1,-4),k);spider.lookAt(spAim);
@@ -2736,7 +2738,7 @@ function makePlayer(L=SV.look){const shirt=L.shirt||'#131417';drawShirt(shirt);c
   const w=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,0.04,10),lam('#d4a73a'));w.position.set(0,-0.22,0);h.userData.R.el[1].add(w);
   if(L.glasses)h.userData.R.neck.add(new THREE.Mesh(glassesGeo,bodyMat));
   if(L.paint)for(const sx of[-1,1]){const pm=new THREE.Mesh(new THREE.PlaneGeometry(0.032,0.022),new THREE.MeshLambertMaterial({map:flagTex}));pm.position.set(0.05*sx,0.162,0.078);pm.rotation.y=0.55*sx;h.userData.R.neck.add(pm);}
-  if((L.body||'man')!=='custom'){const kind=L.body==='woman'?'woman':'man',pt=(L.pantT||'jeans')==='jeans'?null:{c:L.pants,nomap:1},tint={Tee_Navy:shirt,Knit_Mustard:shirt,Sneaker_White:L.shoe,Leather_Tan:L.shoe};if(pt){tint.Denim=pt;tint.Denim_Dark=pt;}if(photo&&FACE_TEX.image&&skin){tint.Skin_3=skin;tint.Skin_1=skin;}
+  if((L.body||'man')!=='custom'){const kind=L.body==='woman'?'woman':'man',pt=(L.pantT||'jeans')==='jeans'?null:{c:L.pants,nomap:1},tint={Tee_Navy:shirt,Knit_Mustard:shirt,Sneaker_White:L.shoe,Leather_Tan:L.shoe};if(pt){tint.Denim=pt;tint.Denim_Dark=pt;}if(photo&&FACE_TEX.image){const fk=glbFace(L).skin;tint.Skin_3=fk;tint.Skin_1=fk;}
     if(attachGLB(h,kind,tint))try{glbWear(h,kind,L,skin||'#c4987f');}catch(e){console.warn('wear',e);}}
   return h;}
 function applyLook(L){const old=PLD,nw=makePlayer(L);detachGLB(old);old.traverse(m=>{if(m.userData&&m.userData.ownTex&&m.material){if(m.material.map)m.material.map.dispose();m.material.dispose();}});nw.position.copy(old.position);nw.rotation.y=old.rotation.y;nw.visible=old.visible;nw.userData.cur=Object.assign({},old.userData.cur);
@@ -2820,10 +2822,16 @@ function glbGlasses(st,hp){const G=new THREE.Group();const fr={black:'#111111',r
     for(const [p,q] of[[a,b],[b,c]]){const t=new THREE.Mesh(new THREE.BoxGeometry(0.004,0.0045,p.distanceTo(q)+0.002),fm);t.position.copy(p).add(q).multiplyScalar(0.5);t.lookAt(t.position.clone().add(q.clone().sub(p)));G.add(t);}}
   G.position.set(0,hp.ey+0.003,hp.fz);G.scale.setScalar(hp.s);return G;}
 const _fcache={};
-function glbFaceTex(skin,L){const fS=L.fS||1,fY=L.fY||0,id=(window.FACE_VER||0)+skin+fS+'/'+fY;if(_fcache.id===id)return _fcache.t;const c=document.createElement('canvas');c.width=1024;c.height=512;const g=c.getContext('2d');g.fillStyle=skin;g.fillRect(0,0,1024,512);
-  const W=383*fS,H=527*fS;g.drawImage(FACE_CV,512-W/2,250-226*fS+fY,W,H);const t=new THREE.CanvasTexture(c);t.flipY=false;t.anisotropy=Math.min(8,ANISO||1);if(_fcache.t)_fcache.t.dispose();_fcache.id=id;_fcache.t=t;return t;}
+function glbFace(L){const fS=L.fS||1,fY=L.fY||0,id=(window.FACE_VER||0)+'/'+fS+'/'+fY;if(_fcache.id===id)return _fcache;
+  const W=383*fS,H=527*fS,p=document.createElement('canvas');p.width=1024;p.height=512;const pg=p.getContext('2d');pg.drawImage(FACE_CV,512-W/2,250-226*fS+fY,W,H);
+  const cx=512,cy=250+fY+62*fS,rx=150*fS,ry=168*fS;pg.globalCompositeOperation='destination-in';pg.setTransform(rx,0,0,ry,cx,cy);const gr=pg.createRadialGradient(0,0,0,0,0,1);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(0.66,'rgba(0,0,0,1)');gr.addColorStop(1,'rgba(0,0,0,0)');pg.fillStyle=gr;pg.fillRect(-1,-1,2,2);pg.setTransform(1,0,0,1,0,0);pg.globalCompositeOperation='source-over';
+  let skin=PHOTO_SKIN||'#c4987f';try{const x0=Math.max(0,cx-rx|0),y0=Math.max(0,cy-ry|0),w=Math.min(1024-x0,2*rx|0),h=Math.min(512-y0,2*ry|0),d=pg.getImageData(x0,y0,w,h).data,px=[];
+    for(let y=0;y<h;y+=3)for(let x=0;x<w;x+=3){const nx=(x0+x-cx)/rx,ny=(y0+y-cy)/ry,r=Math.hypot(nx,ny);if(r<0.42||r>0.64||ny<-0.35)continue;const i=(y*w+x)*4;if(d[i+3]<230)continue;const L2=0.3*d[i]+0.59*d[i+1]+0.11*d[i+2];if(L2<40||L2>240||d[i]<d[i+2])continue;px.push([L2,d[i],d[i+1],d[i+2]]);}
+    if(px.length>40){px.sort((a,b)=>a[0]-b[0]);const lo=px.length*0.25|0,hi=px.length*0.8|0;let r=0,g=0,bb=0;for(let i=lo;i<hi;i++){r+=px[i][1];g+=px[i][2];bb+=px[i][3];}const n=hi-lo;skin='#'+new THREE.Color(r/n/255,g/n/255,bb/n/255).getHexString();}}catch(e){}
+  const c=document.createElement('canvas');c.width=1024;c.height=512;const g=c.getContext('2d');g.fillStyle=skin;g.fillRect(0,0,1024,512);g.drawImage(p,0,0);
+  const t=new THREE.CanvasTexture(c);t.flipY=false;t.anisotropy=Math.min(8,ANISO||1);if(_fcache.t)_fcache.t.dispose();_fcache.id=id;_fcache.t=t;_fcache.skin=skin;return _fcache;}
 function glbWear(h,kind,L,skin){const G=h.userData.glb;if(!G)return;const hp=HEADP[kind],H=G.B.Head,u=h.userData;{const fw=L.fW||1;H.scale.set(fw,1,0.55+0.45*fw);}
-  if(L.mode==='photo'&&FACE_TEX.image){G.root.children.forEach(m=>{if(m.isSkinnedMesh&&/^Face_/.test(m.material.name)){const mt=m.material.clone();mt.map=glbFaceTex(skin,L);m.material=mt;}});}
+  if(L.mode==='photo'&&FACE_TEX.image){G.root.children.forEach(m=>{if(m.isSkinnedMesh&&/^Face_/.test(m.material.name)){const mt=m.material.clone();mt.map=glbFace(L).t;m.material=mt;}});}
   if(L.cap){const c=glbCap(L.cap,L.capT||'cap',hp);H.add(c);u.wCap=c;}
   const gs=wGl(L);if(gs)H.add(glbGlasses(gs,hp));
   if(L.paint)for(const sx of[-1,1]){const pm=new THREE.Mesh(new THREE.PlaneGeometry(0.026,0.017),new THREE.MeshLambertMaterial({map:flagTex,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}));pm.position.set(0.047*sx,hp.ey-0.032,hp.fz-0.033);pm.rotation.y=0.6*sx;H.add(pm);}
@@ -3100,7 +3108,7 @@ function startDanceCam(posterCam){if(M.replay)return;const me=role==='fan'&&(P.y
   if(posterCam){addCoins(10,'TV par aaye');sayK('poster',['कैमरा एक फैन पर! क्या पोस्टर है!',`Camera ek fan par — kya poster hai! ${pName} TV par!`]);}
   else{playDJ(8);sayK('dance',['बड़ी स्क्रीन पर डांस कैम! देखते हैं कौन नाचता है!','Badi screen par DANCE CAM! Dekhte hain kaun naachta hai!'],true);
     if(me)showDec('Aap badi screen par ho! NAACHO!',[{t:'NAACHO',c:'y',fn:()=>{pAct('dance',5.5);addCoins(20,'dance cam');mission('dance');cheer(0.6,3);}}],6);}}
-function updDanceCam(dt){const c=M.danceCam;if(!c)return;c.t+=dt;if(c.t>8.5){if(!c.me){fan.visible=false;hiddenSeat=-1;placeCrowd(false);}M.danceCam=null;danceBug.visible=false;}}
+function updDanceCam(dt){const c=M.danceCam;if(!c)return;c.t+=dt;if(c.t>(c.dur||8.5)){if(c.onEnd)try{c.onEnd();}catch(e){}if(!c.me){fan.visible=false;hiddenSeat=-1;placeCrowd(false);}M.danceCam=null;danceBug.visible=false;}}
 const danceTex=cv(256,48,g=>{g.fillStyle='#d81b60';g.fillRect(0,0,256,48);g.fillStyle='#fff';g.font='bold 30px Arial';g.textAlign='center';g.fillText('DANCE CAM',128,35);});
 const fanCamTex=cv(256,48,g=>{g.fillStyle='#ff9933';g.fillRect(0,0,256,48);g.fillStyle='#fff';g.font='bold 30px Arial';g.textAlign='center';g.fillText('FAN CAM',128,35);});
 const danceBug=new THREE.Mesh(new THREE.PlaneGeometry(0.6,0.12),new THREE.MeshBasicMaterial({map:danceTex,depthTest:false,transparent:true}));danceBug.position.set(-0.62,0.8,0);danceBug.visible=false;ovScene.add(danceBug);
@@ -3219,8 +3227,25 @@ const SAFAR=[['Naya Darshak','Ticket dikhao, stand mein baitho aur 30 gend dekho
   ['Ground Staff','Baarish mein pitch cover karo','cover',1,'ground'],['Cameraman','3 achhe shot lo','camera',3,'camera'],['Umpire','5 sahi faisle do','umpire',5,'umpire'],['Stadium Star','Stand mein chhakka pakdo','six',1,'fan']];
 function safarEv(k,n){const S=SV.safar||(SV.safar={st:0,p:0});const ch=SAFAR[S.st];if(!ch||ch[2]!==k)return;S.p+=n;if(S.p>=ch[3]){S.st++;S.p=0;addCoins(40,'Safar: '+ch[0]);bigFlash('ADHYAY PURA!');const nx=SAFAR[S.st];setTimeout(()=>toast(nx?'Agla adhyay: '+nx[0]+' — '+nx[1]:'Safar pura! Aap '+ST.short1+' ke STAR ho!'),1500);}save();}
 /* ================= CROWD CHANTS ================= */
-let chantT=40;function updChant(dt){chantT-=dt;if(chantT>0||!started)return;chantT=rnd(45,90);const c=pick([''+ST.CITY+'! '+ST.CITY+'!',''+ST.SHORT+'! '+ST.SHORT+'!',`${TEAMS[0].short}! ${TEAMS[0].short}!`,'CHAK DE! CHAK DE!']);showSub('Crowd: "'+c+'"',3);
+let chantT=40;function updChant(dt){nameCD=Math.max(0,nameCD-dt);chantT-=dt;if(chantT>0||!started)return;chantT=rnd(40,80);
+  if(M.order&&Math.random()<0.5&&M.phase!=='play'){const far=M.order.filter((h,i)=>i>=2&&h.visible&&h!==fp()&&Math.hypot(h.position.x,h.position.z)>40);const f=far.length?pick(far):null;
+    if(f){const nm=firstName(f).toUpperCase();showSub(`Crowd: "${nm}! ${nm}! ${nm}!"`,3);for(let i=0;i<4;i++)setTimeout(()=>cheer(0.5,0.35,900),i*420);const n=Math.hypot(f.position.x,f.position.z)||1;setTimeout(()=>playerWave(f,f.position.x/n*90,f.position.z/n*90,2.2),900);return;}}
+  if(M.bats&&Math.random()<0.35){const nm=firstName(striker()).toUpperCase();if(nm){showSub(`Crowd: "${nm}! ${nm}!"`,3);for(let i=0;i<4;i++)setTimeout(()=>cheer(0.5,0.35,900),i*420);return;}}
+  const c=pick([''+ST.CITY+'! '+ST.CITY+'!',''+ST.SHORT+'! '+ST.SHORT+'!',`${TEAMS[0].short}! ${TEAMS[0].short}!`,'CHAK DE! CHAK DE!']);showSub('Crowd: "'+c+'"',3);
   for(let i=0;i<4;i++)setTimeout(()=>cheer(0.5,0.35,900),i*420);}
+
+/* ---------- naam pukaro: darshak khiladi ka naam chillate hain, khiladi dekh ke haath hilata hai, TV par FAN CAM ---------- */
+let nameCD=0;
+function firstName(h){return ((h&&h.userData.name)||'').split(' ')[0];}
+function playerWave(f,tx,tz,dur){if(!f||!f.visible||f.userData.act||f.userData.path.length)return false;const u=f.userData,f0=u.face;u.face=faceTo(f.position.x,f.position.z,tx,tz);doAct(f,'waveFan',dur||2.4,{done:()=>{setTimeout(()=>{if(!f.userData.act)u.face=f0;},700);}});return true;}
+function callName(){if(!started||!M.order)return;if(nameCD>0){toast('Gala thoda aaram de do — '+Math.ceil(nameCD)+' sec');return;}
+  const cand=M.order.filter((h,i)=>i>=2&&h.visible&&h!==fp());if(!cand.length)return;cand.sort((a,b)=>a.position.distanceTo(PL.position)-b.position.distanceTo(PL.position));const f=cand[0],nm=firstName(f).toUpperCase();if(!nm)return;
+  nameCD=22;showSub(`Aap aur darshak: "${nm}! ${nm}! ${nm}!"`,3.5);for(let i=0;i<5;i++)setTimeout(()=>cheer(0.55,0.35,900),i*380);try{pAct('cheer',2.5);}catch(e){}
+  const react=()=>{const ok=playerWave(f,PL.position.x,PL.position.z,2.6);if(ok){showSub(`${f.userData.name} ne aapki taraf dekh kar haath hilaya! 😄`,3);addCoins(10,'khiladi ne haath hilaya');}
+    if(!M.replay&&!M.danceCam){screenMat.map=rt.texture;M.flashT=0;M.danceCam={t:0,tg:PL,tg2:f,sw:3.2,dur:7,me:true,poster:true,onEnd:()=>offerTvShot(nm)};danceBug.material.map=fanCamTex;danceBug.visible=true;sayK('poster',['कैमरा फैन्स पर!',`Fans ${nm} ka naam pukaar rahe hain — ${pName} TV par!`]);}};
+  if(M.phase==='play'||M.phase==='bowl'||M.phase==='runup'){toast('Gend ke baad khiladi aapki taraf dekhega');const iv=setInterval(()=>{if(M.phase!=='play'&&M.phase!=='bowl'&&M.phase!=='runup'){clearInterval(iv);react();}},300);setTimeout(()=>clearInterval(iv),15000);}else react();}
+let tvShotReq=false;
+function offerTvShot(nm){showDec('📺 Aap TV par aaye! Ye pal save karna hai?',[{t:'📸 Save karo',c:'y',fn:()=>{tvShotReq=true;}},{t:'Nahi',fn:()=>{}}],7);}
 /* ---------- over-end events ---------- */
 const QUIZ=[['Ek over mein kitni gend hoti hain?','6','5','8'],['Pitch kitne gaj lambi hoti hai?','22','20','25'],['India ne pehla ODI World Cup kab jeeta?','1983','1987','1975'],['Pehla T20 World Cup (2007) kisne jeeta?','India','Pakistan','Australia'],['Test match zyada se zyada kitne din ka hota hai?','5','3','7'],['Ek team mein kitne khiladi khelte hain?','11','10','12'],['Wicket mein kitne stump hote hain?','3','2','4'],['Gend bina tappe boundary ke paar = ?','6 run','4 run','5 run'],['LBW ka matlab?','Leg Before Wicket','Long Ball Wide','Late Bat Wicket'],['Zero par out hone ko kya kehte hain?','Duck','Golden bat','Maiden'],['Lagatar 3 gend par 3 wicket = ?','Hat-trick','Century','Super over'],['ODI mein ek team ke kitne over?','50','40','60'],['T20 mein ek team ke kitne over?','20','10','25'],['Sachin Tendulkar ke international shatak?','100','80','120'],['2011 World Cup final kis stadium mein hua?','Wankhede','Eden Gardens','Chinnaswamy'],['Eden Gardens kis sheher mein hai?','Kolkata','Mumbai','Chennai'],['Duniya ka sabse bada cricket stadium?','Narendra Modi Stadium','MCG','Lord\'s'],['Holkar Stadium kis sheher mein hai?','Indore','Bhopal','Jaipur'],['Free hit kis gend ke baad milti hai?','No ball','Wide','Bouncer'],['Maiden over ka matlab?','Ek bhi run nahi','6 chauke','Ek wicket']];
 let quizOn=0,quizT=0,quizLast=-1;
@@ -3338,11 +3363,12 @@ C.appendChild(el('h4',null,'Aap kya banna chahte ho?'));{const hb=el('button',nu
     C.appendChild(el('p','mpNote','© 2026 iftekhar.games · Sabhi stadium, team ke khiladi aur kirdaar kalpanik (fictional) hain.'));C.appendChild(el('p','mpNote','Roz khelo: har din ka inaam badhta hai (7 din tak). Over ke beech cricket quiz aata hai — sahi jawab par sikke.'));}}
 document.querySelectorAll('#mpTabs button').forEach(b=>b.addEventListener('click',()=>{menuTab=b.dataset.t;renderMenu();}));
 $('mpX').onclick=closeMenu;$('bMenu').onclick=()=>openMenu();
+$('homeFab').onclick=()=>{try{lbHome();}catch(e){}};$('fName').onclick=()=>callName();
 $('fWave').onclick=startWave;$('fPoster').onclick=()=>setPoster(!P.poster);$('fDhol').onclick=playDhol;
 let photoReq=false;$('photoX').onclick=()=>$('photo').classList.remove('on');
 function updFanLife(dt){posterMesh.position.y=P.sit?1.8:2.25;waveCD=Math.max(0,waveCD-dt);dholCD=Math.max(0,dholCD-dt);
   if(waveA){waveA.t+=dt;if(waveA.t>8){waveA=null;placeCrowd(false);}else if(frame%2===0)placeCrowd(false,waveA.a+waveA.t*0.85);}
-  $('fab').classList.toggle('on',started&&role==='fan'&&(P.sit||P.vip));
+  $('fab').classList.toggle('on',started&&role==='fan'&&(P.sit||P.vip));try{$('homeFab').classList.toggle('on',started&&!CC.on&&$('lobby').style.display==='none'&&!cine);}catch(e){}
   if(heldFood&&P.eatT<=0)dropHeld();
   updVendors(dt);updStall(dt);updInvader(dt);updCover(dt);updDanceCam(dt);updBallboy(dt);
   if(M.phase==='play'&&role==='camera'&&ball.visible&&!B.held){const v=_pv.copy(ball.position).project(camera);M.camAll=(M.camAll||0)+dt;if(Math.abs(v.x)<0.4&&Math.abs(v.y)<0.4&&v.z<1)M.camGood=(M.camGood||0)+dt;}}
@@ -3401,6 +3427,7 @@ function frameBody(now){let dt=Math.min(0.05,(now-last)/1000);if(B.mode==='six'&
   if(role==='camera'&&pipOn&&!fsOn&&screenMat.map===rt.texture){const W=innerWidth,H=innerHeight,w=Math.round(Math.min(W*0.3,330)),h=Math.round(w*9/16),x=W-w-12,y=H-h-64;
     renderer.setScissorTest(true);renderer.setViewport(x,y,w,h);renderer.setScissor(x,y,w,h);renderer.render(fsScene,ovCam);renderer.setScissorTest(false);renderer.setViewport(0,0,W,H);
     const f=$('pipF');f.style.display='block';f.style.left=x-2+'px';f.style.top=(H-y-h)-2+'px';f.style.width=w+'px';f.style.height=h+'px';}else $('pipF').style.display='none';
+  if(tvShotReq){tvShotReq=false;try{const asp=tvCam.aspect;tvCam.aspect=canvas.width/canvas.height;tvCam.updateProjectionMatrix();renderer.setRenderTarget(null);renderer.render(scene,tvCam);tvCam.aspect=asp;tvCam.updateProjectionMatrix();brandPhoto(canvas.toDataURL('image/jpeg',0.92),c=>{shotCanvas=c;$('photoI').src=c.toDataURL('image/jpeg',0.9);$('photo').classList.add('on');});}catch(e){toast('Photo nahi ban saki');}}
   if(photoReq){photoReq=false;try{brandPhoto(canvas.toDataURL('image/jpeg',0.92),c=>{shotCanvas=c;$('photoI').src=c.toDataURL('image/jpeg',0.9);$('photo').classList.add('on');});}catch(e){toast('Photo nahi ban saki');}}}
 (function(){let nm0='';try{nm0=localStorage.getItem('pName')||'';}catch(e){}if(nm0)$('nm').value=nm0;$('splHi').textContent='Namaste! '+(nm0||'Darshak');$('splLv').textContent='Level: '+levelName()+' · '+SV.coins+' sikke';
   const tm=$('splTm');HPL_TEAMS.forEach(t=>{const d=document.createElement('div');d.textContent=t[1];d.style.background=t[4];d.style.borderColor=t[6];d.style.color=t[7];tm.appendChild(d);});
