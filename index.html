@@ -1078,10 +1078,10 @@ const SPINK=[
 const BOWLK=[
  [0,   {hy:0,l0x:-0.55,k0:0.7,l1x:0.35,k1:0.35,a0x:-0.55,a0z:0.15,e0:-1.6,a1x:-0.5,a1z:-0.15,e1:-1.55,sx:0.2,sy:0,nx:-0.05}],
  [0.12,{hy:0.08,l0x:-0.3,k0:0.85,l1x:-0.7,k1:1.1,a0x:-1.3,a0z:0.1,e0:-1.0,a1x:-1.6,a1z:-0.05,e1:-0.8,sx:0.05,sy:0.4,nx:-0.1}],
- [0.24,{hy:0.19,l0x:-0.1,k0:1.05,l1x:-1.1,k1:1.4,a0x:-2.55,a0z:0.05,e0:-0.12,a1x:-2.95,a1z:0.05,e1:-0.05,sx:-0.12,sy:0.9,nx:-0.15}],
+ [0.24,{hy:0.21,l0x:-0.05,k0:1.15,l1x:-1.15,k1:1.45,a0x:-1.45,a0z:0.25,e0:-1.75,a1x:-3.05,a1z:0.08,e1:-0.03,sx:-0.15,sy:0.95,nx:-0.18}],
  [0.42,{hy:-0.04,l0x:0.12,k0:0.55,l1x:-0.95,k1:0.55,a0x:0.75,a0z:0.08,e0:-0.05,a1x:-2.8,a1z:0.05,e1:-0.05,sx:-0.32,sy:0.95,nx:0.1}],
  [0.57,{hy:-0.06,l0x:0.62,k0:0.42,l1x:-0.45,k1:0.06,a0x:3.2,a0z:-0.08,e0:0,a1x:0.45,a1z:0.3,e1:-1.55,sx:0.55,sy:-0.45,nx:0.12}],
- [0.76,{hy:-0.05,l0x:-0.95,k0:1.05,l1x:-0.3,k1:0.5,a0x:5.6,a0z:0.55,e0:-0.3,a1x:0.6,a1z:-0.1,e1:-0.9,sx:1.0,sy:-0.8,nx:0.3}],
+ [0.76,{hy:-0.1,l0x:-1.05,k0:1.25,l1x:-0.45,k1:0.7,a0x:5.75,a0z:0.65,e0:-0.25,a1x:0.75,a1z:-0.15,e1:-1.0,sx:1.2,sy:-0.9,nx:0.35}],
  [1,   {hy:-0.01,l0x:-0.4,k0:0.5,l1x:0.2,k1:0.3,a0x:6.0,a0z:0.2,e0:-0.5,a1x:0.1,a1z:-0.1,e1:-0.6,sx:0.35,sy:-0.3,nx:0.2}]];
 
 const _tip=new THREE.Vector3(),_bm=new THREE.Matrix4(),_be=new THREE.Euler(),_gt=new THREE.Vector3(),_gb=new THREE.Vector3(),_st=new THREE.Vector3();
@@ -1114,7 +1114,7 @@ const BASE={
   ready:()=>ps({hy:-0.16,sx:0.5,nx:-0.42,l0x:-0.5,l1x:-0.5,l0z:-0.14,l1z:0.14,k0:0.86,k1:0.86,a0x:-0.75,a1x:-0.75,a0z:0.08,a1z:-0.08,e0:-0.45,e1:-0.45}),
   keeper:()=>ps({hy:-0.5,sx:0.32,nx:-0.3,l0x:-1.25,l1x:-1.25,l0z:-0.38,l1z:0.38,k0:2.0,k1:2.0,a0x:-0.95,a1x:-0.95,a0z:0.2,a1z:-0.2,e0:-0.25,e1:-0.25}),
   stance:(t,u)=>{const p=ps({hy:-0.17,sx:0.38,sy:0.22,ny:1.2,nx:-0.12,l0z:-0.15,l1z:0.15,l1x:-0.12,l0x:-0.05,k0:0.5,k1:0.5,a0x:-0.8,a1x:-0.72,a0z:0.32,a1z:-0.26,e0:-0.5,e1:-0.42,bz:-0.32,bx:0.12,bg:0.01+0.075*Math.pow(Math.max(0,Math.sin(t*3.2)),3)});
-    if(u&&typeof M!=='undefined'&&M.phase==='runup'&&M.order&&M.order[0]&&M.order[0].position.z<19){const tr=sm(clamp((19-M.order[0].position.z)/6,0,1));delete p.bg;p.bz=-0.75-0.25*tr;p.bx=0.15;p.k0=0.56+0.06*tr;p.k1=0.56;p.hy=-0.19-0.02*tr;p.a0x=-0.95-0.15*tr;p.a1x=-0.85-0.15*tr;p.px=-0.06*tr;p.l1x=-0.12-0.08*tr;p.ny=1.25;}return p;},
+    if(u&&typeof M!=='undefined'&&(M.phase==='runup'||M.phase==='bowl')&&M.order&&M.order[0]&&(M.phase==='bowl'||M.order[0].position.z<19)){const tr=M.phase==='bowl'?1:sm(clamp((19-M.order[0].position.z)/6,0,1));delete p.bg;p.bz=-0.75-0.65*tr;p.l0z=-0.15-0.04*tr;p.l1z=0.15+0.05*tr;p.bx=0.15;p.k0=0.56+0.06*tr;p.k1=0.56;p.hy=-0.19-0.02*tr;p.a0x=-0.95-0.15*tr;p.a1x=-0.85-0.15*tr;p.px=-0.06*tr;p.l1x=-0.12-0.08*tr;p.ny=1.25;}return p;},
   batrest:t=>ps({sx:0.02*Math.sin(t*1.5),a1x:0.05,a1z:0.1,e1:-0.25,bz:0.25,bx:0.2,br:1}),
   sit:t=>ps({hy:-0.47,sx:-0.07,l0x:-1.45,l1x:-1.45,l0z:-0.09,l1z:0.09,k0:1.38,k1:1.42,a0x:-0.4,a1x:-0.4,e0:-0.95,e1:-0.95,ny:0.25*Math.sin((t||0)*0.3),nx:0.04,sitIK:1}),
   umpire:t=>ps({hy:-0.03,sx:0.16,nx:-0.12,k0:0.14,k1:0.14,l0x:-0.06,l1x:-0.06,l0z:-0.08,l1z:0.08,a0x:-0.2,a1x:-0.2,a0z:0.17,a1z:-0.17,e0:-0.62,e1:-0.62,sz:0.01*Math.sin(t)}),
@@ -1126,22 +1126,23 @@ function pWalk(ph,sp,o){const r=sm(clamp((sp-3.6)/2.0,0,1)),L=(w,R)=>w+(R-w)*r,s
     a0x:-s*L(0.42,1.0)-0.05,a1x:s*L(0.42,1.0)-0.05,a0z:-0.1,a1z:0.1,e0:L(-0.3-0.18*Math.max(0,s),-1.5),e1:L(-0.3-0.18*Math.max(0,-s),-1.5),ny:s*0.03,nx:L(-0.03,-0.12)});
   if(o&&o.sad){p.sx+=0.18;p.nx=0.3;}if(o&&o.bowl){const q=r;p.a0x=L(p.a0x,-0.45-s*0.45);p.a1x=L(p.a1x,-0.45+s*0.45);p.e0=L(p.e0,-1.75);p.e1=L(p.e1,-1.7);p.a0z=L(-0.1,0.18);p.a1z=L(0.1,-0.18);p.nx=L(p.nx,-0.05);}if(o&&o.bat){p.bz=0.5;p.bx=0.3;p.a0x=-0.6;p.e0=-0.7;}if(o&&o.spin){p.a0x=-0.95;p.a1x=-0.95;p.a0z=0.28;p.a1z=-0.28;p.e0=-1.75;p.e1=-1.75;p.sx=0.1;p.nx=-0.06;}return p;}
 function shot(x,o){const p=BASE.stance(0);delete p.bg;let bz;
-  if(x<0.38)bz=-0.38+(o.back+0.38)*sm(x/0.38);else if(x<0.59){const q=(x-0.38)/0.21;bz=o.back+(0.35-o.back)*q*q;}else bz=0.35+(o.fol-0.35)*sm(Math.min(1,(x-0.59)/0.33));
+  if(x<0.38)bz=-1.4+(o.back+1.4)*sm(x/0.38);else if(x<0.59){const q=(x-0.38)/0.21;bz=o.back+(0.35-o.back)*q*q;}else bz=0.35+(o.fol-0.35)*sm(Math.min(1,(x-0.59)/0.33));
   if(o.soft&&x>=0.57)bz=0.12;
   p.bz=bz;p.bx=o.bx*sm(seg(x,0.2,0.5));
   const f=clamp(Math.abs(bz)/2.6,0,1.2);p.a0x=-0.8-0.9*f;p.a1x=-0.72-0.9*f;p.e0=-0.5+0.25*f;p.e1=-0.42+0.2*f;
   const st=sm(seg(x,0.25,0.55)),ff=o.stride>0.3?1:0.25,ft=sm(seg(x,0.6,0.95));p.l1z=0.13+o.stride*st;p.px=(o.px||0)*st*(1-0.7*sm(seg(x,0.8,1)));p.k1=0.28+0.42*st*ff;p.l1x=-0.12-0.38*st*ff;p.l0x=0.22*st*ff;p.k0=0.5+0.3*st*ff+0.35*ft*ff;p.hy=-0.07-0.08*st;p.nx=-0.12+0.1*st;p.sx=0.26+(o.up?-0.15:0.1)*st;
+  if(o.stride>0.3){p.k1=0.28+0.7*st;p.l1x=-0.12-0.5*st;p.k0=0.42+0.08*st+0.2*ft;p.l0x=0.3*st;p.hy=-0.07-0.17*st;if(!o.up)p.sx=0.26+0.26*st;p.nx=-0.12+0.18*st;}
   p.sy=x<0.35?0.22+0.25*sm(x/0.35):0.47+(o.twist-0.47)*sm(seg(x,0.45,0.85));
   if(x>0.62)p.ny=1.2-0.9*sm(seg(x,0.62,1));return p;}
 const ACT={
-  drive:x=>shot(x,{bx:0,back:-2.3,fol:2.6,stride:0.42,twist:-0.6,px:0.3}),
-  loft:x=>shot(x,{bx:0.05,back:-2.6,fol:3.1,stride:0.35,twist:-0.8,up:1,px:0.65}),
+  drive:x=>shot(x,{bx:0,back:-2.4,fol:2.85,stride:0.56,twist:-0.6,px:0.3}),
+  loft:x=>shot(x,{bx:0.05,back:-2.7,fol:3.2,stride:0.45,twist:-0.8,up:1,px:0.65}),
   pull:x=>shot(x,{bx:-1.25,back:-2.0,fol:2.6,stride:0.1,twist:-1.0,px:-0.2}),
   cut:x=>shot(x,{bx:0.9,back:-2.1,fol:1.8,stride:0.25,twist:0.2,px:-0.15}),
-  defend:x=>shot(x,{bx:0,back:-0.9,fol:0.15,stride:0.38,twist:0.1,soft:1,px:0.25}),
+  defend:x=>shot(x,{bx:0,back:-1.2,fol:0.15,stride:0.48,twist:0.1,soft:1,px:0.25}),
   upper:x=>shot(x,{bx:0.95,back:-1.3,fol:3.0,stride:0.1,twist:0.3,up:1,px:-0.1}),
   sweep:x=>{const p=shot(x,{bx:-1.45,back:-1.6,fol:2.2,stride:0.2,twist:-0.9,px:0.15});const f=sm(seg(x,0.1,0.4));p.hy=-0.07-0.42*f;p.l0x=0.35*f;p.k0=0.28+1.3*f;p.l1x=-0.85*f;p.k1=0.28+1.0*f;p.sx=0.26+0.25*f;return p;},
-  leave:x=>{const p=BASE.stance(0);delete p.bg;const f=sm(seg(x,0,0.4))*(1-sm(seg(x,0.8,1)));p.bz=-0.25-2.3*f;p.a0x=-0.8-1.3*f;p.a1x=-0.72-1.3*f;p.e0=p.e1=-0.4-0.6*f;return p;},
+  leave:x=>{const p=BASE.stance(0);delete p.bg;const f=sm(seg(x,0,0.4))*(1-sm(seg(x,0.8,1)));p.bz=-1.4-1.15*f+1.08*sm(seg(x,0.8,1));p.l1z=0.15+0.3*f;p.k1=0.5+0.2*f;p.a0x=-0.8-1.3*f;p.a1x=-0.72-1.3*f;p.e0=p.e1=-0.4-0.6*f;return p;},
   spin:(x,u,a)=>{const K=SPINK;let i=0;while(i<K.length-2&&x>K[i+1][0])i++;const A=K[i],Bk=K[i+1],t=sm(clamp((x-A[0])/(Bk[0]-A[0]),0,1)),p=ps({});
     for(const k in A[1])p[k]=A[1][k]+((Bk[1][k]??A[1][k])-A[1][k])*t;
     if(x>=0.52&&!a.fired){a.fired=1;a.cb&&a.cb();}return p;},
@@ -1166,7 +1167,7 @@ const ACT={
   shake:x=>ps({ny:0.55*Math.sin(x*22)*(1-x),a0x:0.3,a1x:0.3,e0:-0.5,e1:-0.5}),
   sigWide:x=>{const j=sm(Math.min(1,(x||0)*4))*(1-sm(seg(x||0,0.85,1)));return ps({a0z:-1.5*j,a1z:1.5*j,e0:0,e1:0});},
   appeal:x=>{const j=Math.sin(Math.min(1,x*3)*Math.PI/2);return ps({sx:0.25*j,hy:-0.06*j,a0x:-2.7*j,a1x:-2.5*j,a0z:-0.15,a1z:0.15,e0:-0.1,e1:-0.1,nx:-0.3*j,l1x:-0.4*j,k1:0.3*j});},
-  dive:(x,u,a)=>{const f=sm(seg(x,0,0.22))*(1-sm(seg(x,0.78,1)));return ps({hz:(a.side||1)*1.35*f,hy:-0.62*f,a0x:-2.9*f,a1x:-2.9*f,a0z:-0.2,a1z:0.2,e0:0,e1:0,sx:0.2*f});},
+  dive:(x,u,a)=>{const sd=a.side||1,f=sm(seg(x,0.06,0.26))*(1-sm(seg(x,0.8,1))),push=Math.sin(Math.PI*clamp(x/0.12,0,1)),fly=Math.sin(Math.PI*clamp((x-0.08)/0.3,0,1));return ps({hz:sd*1.5*f,hy:-0.08*push-0.66*f+0.18*fly,px:-sd*0.75*f,a0x:-3.0*f-0.6*push,a1x:-3.0*f-0.6*push,a0z:-0.12*f,a1z:0.12*f,e0:-0.05,e1:-0.05,sx:0.12*f+0.3*push,nx:-0.35*f,k0:0.9*push+0.15*f,k1:0.9*push+0.5*f,l0x:-0.6*push+0.1*f,l1x:-0.6*push-0.35*f,l0z:-0.12*f,l1z:0.2*f});},
   bdive:x=>{const f=sm(seg(x,0,0.3))*(1-sm(seg(x,0.85,1)));return ps({hy:-0.5*f,sx:1.15*f,a0x:-2.3*f,a1x:-2.3*f,e0:0,e1:0,bx:-1.4*f,bz:0,l0x:0.7*f,l1x:0.35*f});},
   flip:(x,u,a)=>{const k=x<0.45?sm(x/0.45):1-sm(seg(x,0.5,1));return ps({a0x:-0.7-0.9*k,e0:-1.3+0.9*k*(x>0.4?1:0),a0z:-0.1,nx:-0.25*k});},
   lookdown:x=>{const k=Math.sin(Math.PI*Math.min(1,x*1.3));return ps({nx:0.55*k,sx:0.18*k,a0x:-0.15,a1x:-0.15});},
