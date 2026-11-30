@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ad Maker — Cricket Darshak 3D</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Roboto,Arial,sans-serif;background:#0b1220;color:#fff;padding:18px;max-width:520px;margin:0 auto}
+h1{font-size:22px;margin-bottom:4px}h1 span{color:#ffd23f}
+.sub{opacity:.75;font-size:13px;margin-bottom:16px}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #33405a;background:#121b2e;color:#fff;font-size:16px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}.seg button{min-width:40%}.seg button{flex:1;padding:12px 6px;border-radius:10px;border:1px solid #33405a;background:#121b2e;color:#fff;font-weight:700;font-size:14px}
+.seg button.on{background:#ffd23f;color:#1a1300;border-color:#ffd23f}
+.cols{display:flex;flex-wrap:wrap;gap:8px}.cols button{width:44px;height:44px;border-radius:10px;border:3px solid transparent}
+.cols button.on{border-color:#fff}
+.prev{margin-top:16px;border-radius:10px;overflow:hidden;height:64px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:24px;letter-spacing:.5px;text-transform:uppercase;box-shadow:inset 0 -20px 30px rgba(0,0,0,.35)}
+.tvprev{margin-top:16px;border-radius:12px;aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(135deg,#1d3c78,#0b1530);padding:10px}
+.tvprev .t{font-size:13px;font-weight:700;opacity:.9}.tvprev .b{font-size:30px;font-weight:900;margin:6px 0}.tvprev .s{font-size:14px;opacity:.85}
+.out{margin-top:18px;background:#000;border:1px dashed #ffd23f;border-radius:10px;padding:12px;font-family:monospace;font-size:14px;word-break:break-all;color:#ffd23f}
+.big{display:block;width:100%;padding:15px;margin-top:12px;border-radius:12px;border:0;font-weight:800;font-size:17px;color:#fff;text-align:center;text-decoration:none}
+.copy{background:#2ecc71}.gh{background:#24292f}.up{background:#3b5bdb}
+.steps{margin-top:18px;background:rgba(255,255,255,.06);border-radius:12px;padding:14px;font-size:14px;line-height:1.6}
+.steps b{color:#ffd23f}
+.hide{display:none}
+.tvframe{margin-top:14px;border:6px solid #1a1a1a;border-radius:10px;background:#000;position:relative;box-shadow:0 0 0 2px #444}
+.tvframe canvas{width:100%;display:block;aspect-ratio:16/9}
+.tvframe p{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:14px;opacity:.7}
+.fname{margin-top:10px;font-size:14px}.fname b{color:#ffd23f;word-break:break-all}
+.dl{background:#e8590c}.dl:disabled{opacity:.4}
+input[type=file]{padding:10px;background:#1b2741}
+</style>
+</head>
+<body>
+<h1>📢 Ad <span>Maker</span></h1>
+<p class="sub">Customer ki details bharo → line copy karo → GitHub par paste karo. Bas!</p>
+
+<label>Ad kahan lagana hai?</label>
+<div class="seg" id="type">
+  <button data-v="BOARD" class="on">Boundary board</button>
+  <button data-v="TV">TV (likha hua)</button>
+  <button data-v="TVIMG">TV (photo)</button>
+  <button data-v="WALL">Tunnel (likha hua)</button>
+  <button data-v="WALLIMG">Tunnel (photo)</button>
+</div>
+
+<div id="fBoard">
+  <label>Board par kya likhna hai? (Insta ID ya dukaan ka naam)</label>
+  <input id="bt" maxlength="30" placeholder="@rahul_shoes" value="">
+  <label>Board ka rang</label>
+  <div class="cols" id="bg"></div>
+  <label>Akshar ka rang</label>
+  <div class="cols" id="fg"></div>
+  <div class="prev" id="bprev">@RAHUL_SHOES</div>
+</div>
+
+<div id="fTv" class="hide">
+  <label>Bada naam</label>
+  <input id="tt" maxlength="22" placeholder="Rahul Shoes">
+  <label>Chhoti line (pata / phone / offer)</label>
+  <input id="ts" maxlength="40" placeholder="Rajwada, Indore - 50% off">
+  <div class="tvprev"><div class="t">SPONSOR</div><div class="b" id="tvb">Rahul Shoes</div><div class="s" id="tvs">Rajwada, Indore - 50% off</div></div>
+</div>
+
+<div id="fImg" class="hide">
+  <label>1️⃣ Customer ki photo chuno (gallery se)</label>
+  <input type="file" id="pf" accept="image/*">
+  <label>Customer / dukaan ka naam</label>
+  <input id="pn" maxlength="20" placeholder="sharma sweets">
+  <label>Photo kaise baithe?</label>
+  <div class="seg" id="fit"><button data-v="fit" class="on">Poori photo (kinare dhundhle)</button><button data-v="fill">Poori screen bhar do</button></div>
+  <label>Photo par kuch likhna hai? (zaroori nahi)</label>
+  <input id="pt1" maxlength="24" placeholder="Bada naam — jaise Sharma Sweets">
+  <input id="pt2" maxlength="40" placeholder="Chhoti line — pata / phone / offer" style="margin-top:8px">
+  <div class="tvframe"><canvas id="pc" width="1280" height="720"></canvas><p id="pcHint">Photo chunoge to yahan dikhega ki TV par kaisa lagega</p></div>
+  <p class="fname">Photo ka naam: <b id="fnm">-</b></p>
+  <button class="big dl" id="dl">2️⃣ Photo download karo</button>
+  <a class="big up" href="https://github.com/shikhiftekhar542-crypto/shikhiftekhar542-crypto.github.io/upload/main" target="_blank">3️⃣ GitHub par photo upload karo</a>
+  <p class="sub" style="margin-top:8px">Upload ke baad GitHub par photo ka naam bilkul upar wale naam jaisa hona chahiye. Agar phone ne naam ke peeche (1) jod diya ho to us photo ko upload mat karo — yahan naam badal kar dobara download karo.</p>
+</div>
+
+<label>Kitne din ke liye?</label>
+<div class="seg" id="dur">
+  <button data-v="7" class="on">1 hafta</button>
+  <button data-v="14">2 hafte</button>
+  <button data-v="30">1 mahina</button>
+</div>
+<p class="sub" style="margin-top:6px" id="till"></p>
+
+<div class="out" id="out"></div>
+<button class="big copy" id="cp">📋 Line copy karo</button>
+<a class="big gh" href="https://github.com/shikhiftekhar542-crypto/shikhiftekhar542-crypto.github.io/edit/main/ads.txt" target="_blank">✏️ GitHub par ads.txt kholo</a>
+
+<div class="steps">
+  <b>Kaise lagayein:</b><br>
+  <i>Photo wale ad mein:</i> photo chuno → <b>Photo download karo</b> → <b>GitHub par photo upload karo</b> → phir neeche wale steps.<br>
+  1. Upar details bharo, fir <b>Line copy karo</b> dabao.<br>
+  2. <b>GitHub par ads.txt kholo</b> dabao.<br>
+  3. File ke <b>sabse neeche</b> nayi line par paste karo.<br>
+  4. Hara <b>Commit changes</b> dabao. 1–2 minute mein ad game mein lag jayega.<br>
+  5. Tareekh khatam hone par ad apne aap hat jayega.
+</div>
+
+<script>
+const COLS=[['#c62828','Laal'],['#16306b','Neela'],['#14532d','Hara'],['#1d1f26','Kaala'],['#e65100','Naranji'],['#6a1b9a','Baingani'],['#ad1457','Gulabi'],['#f2c230','Peela'],['#ffffff','Safed']];
+const S={type:'BOARD',bg:'#c62828',fg:'#ffffff',days:7};
+const $=id=>document.getElementById(id);
+function mkCols(id,key,list){const box=$(id);list.forEach(([c,n])=>{const b=document.createElement('button');b.style.background=c;b.title=n;if(S[key]===c)b.classList.add('on');b.onclick=()=>{S[key]=c;[...box.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');upd();};box.appendChild(b);});}
+mkCols('bg','bg',COLS.slice(0,8));mkCols('fg','fg',[['#ffffff','Safed'],['#ffd23f','Peela'],['#1d1f26','Kaala']]);
+function seg(id,fn){const box=$(id);[...box.children].forEach(b=>b.onclick=()=>{[...box.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');fn(b.dataset.v);upd();});}
+seg('type',v=>{S.type=v;$('fBoard').classList.toggle('hide',v!=='BOARD');$('fTv').classList.toggle('hide',v!=='TV'&&v!=='WALL');$('fImg').classList.toggle('hide',v!=='TVIMG'&&v!=='WALLIMG');});
+seg('dur',v=>S.days=+v);
+['bt','tt','ts','pn','pt1','pt2'].forEach(i=>$(i).addEventListener('input',upd));
+S.fit='fit';S.img=null;seg('fit',v=>S.fit=v);
+$('pf').onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{S.img=im;$('pcHint').style.display='none';if(!$('pn').value){$('pn').value=f.name.replace(/\.[^.]+$/,'').slice(0,20);}upd();};im.src=u;};
+function fname(){const n=($('pn').value||'ad').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,20)||'ad';const d=new Date();return 'ad-'+n+'-'+String(d.getDate()).padStart(2,'0')+String(d.getMonth()+1).padStart(2,'0')+'.jpg';}
+function drawPic(){const c=$('pc'),g=c.getContext('2d'),W=1280,H=720,im=S.img;g.fillStyle='#0b1530';g.fillRect(0,0,W,H);if(!im)return;
+  const iw=im.naturalWidth,ih=im.naturalHeight,cover=Math.max(W/iw,H/ih),fit=Math.min(W/iw,H/ih);
+  if(S.fit==='fit'){g.save();g.filter='blur(28px) brightness(.6)';const w=iw*cover*1.1,h=ih*cover*1.1;g.drawImage(im,(W-w)/2,(H-h)/2,w,h);g.restore();g.filter='none';const w2=iw*fit,h2=ih*fit;g.drawImage(im,(W-w2)/2,(H-h2)/2,w2,h2);}
+  else{const w=iw*cover,h=ih*cover;g.drawImage(im,(W-w)/2,(H-h)/2,w,h);}
+  const t1=$('pt1').value.trim(),t2=$('pt2').value.trim();
+  if(t1||t2){const q=g.createLinearGradient(0,H-230,0,H);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(1,'rgba(0,0,0,.85)');g.fillStyle=q;g.fillRect(0,H-230,W,230);g.textAlign='center';g.fillStyle='#fff';
+    if(t1){let fs=88;g.font=`900 ${fs}px Arial`;while(g.measureText(t1).width>W-80&&fs>30){fs-=4;g.font=`900 ${fs}px Arial`;}g.fillText(t1,W/2,t2?H-90:H-50);}
+    if(t2){let fs=44;g.font=`700 ${fs}px Arial`;while(g.measureText(t2).width>W-80&&fs>20){fs-=2;g.font=`700 ${fs}px Arial`;}g.fillStyle='#ffd23f';g.fillText(t2,W/2,H-34);}}
+  g.fillStyle='rgba(0,0,0,.6)';g.fillRect(24,24,190,46);g.fillStyle='#ffd23f';g.font='800 26px Arial';g.textAlign='left';g.fillText('SPONSOR',44,56);}
+$('dl').onclick=()=>{if(!S.img){alert('Pehle customer ki photo chuno');return;}drawPic();$('pc').toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fname();document.body.appendChild(a);a.click();a.remove();$('dl').textContent='✅ Download ho gaya — ab GitHub par upload karo';setTimeout(()=>$('dl').textContent='2️⃣ Photo download karo',3000);},'image/jpeg',0.85);};
+const clean=t=>t.replace(/\|/g,'/').trim();
+function endDate(){const d=new Date();d.setDate(d.getDate()+S.days);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function upd(){const e=endDate();$('till').textContent='Ad '+e.split('-').reverse().join('/')+' tak chalega';let line='';
+  if(S.type==='BOARD'){const t=clean($('bt').value)||'@rahul_shoes';$('bprev').textContent=t;$('bprev').style.background=S.bg;$('bprev').style.color=S.fg;line=`BOARD | ${t} | ${S.bg} | ${S.fg} | ${e}`;}
+  else if(S.type==='TV'||S.type==='WALL'){const t=clean($('tt').value)||'Rahul Shoes',s=clean($('ts').value);$('tvb').textContent=t;$('tvs').textContent=s;line=`${S.type} | ${t} | ${s} | ${e}`;}
+  else{const f=fname();$('fnm').textContent=f;drawPic();line=`${S.type} | ${f} | ${e}`;}
+  $('out').textContent=line;}
+$('cp').onclick=()=>{const t=$('out').textContent;const ok=()=>{$('cp').textContent='✅ Copy ho gaya! Ab GitHub par paste karo';setTimeout(()=>$('cp').textContent='📋 Line copy karo',2500);};
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,()=>{fallback(t);ok();});else{fallback(t);ok();}};
+function fallback(t){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(e){}a.remove();}
+upd();
+</script>
+</body>
+</html>
