@@ -3649,6 +3649,8 @@ function startPromo(){if(!isAdmin())return;if(!started){toast('Pehle KHELO dabao
 function stopPromo(user){const P0=PROMO;if(!P0)return;clearInterval(P0.iv);PROMO=null;cineSel=P0.sel0||'auto';cineKey='';try{M.tvFull=false;}catch(e){}if(!P0.cine0)try{setCine(false);}catch(e){}
   document.body.classList.remove('promo');const o=$('promoOv');if(o)o.className='';toast(user?'Promo band kar diya':'Promo khatam! Ab screen recording band karo 🎬');}
 
+function promoFromLobby(){if(started){try{lbHide();}catch(e){}startPromo();return;}START_ROLE='fan';try{localStorage.setItem('startRole','fan');}catch(e){}lbGo();toast('Match shuru ho raha hai — Promo apne aap chalega');const iv=setInterval(()=>{try{if(started&&M.order&&M.order.length){clearInterval(iv);setTimeout(startPromo,4000);}}catch(e){}},700);}
+if(isAdmin()){try{const sd=document.querySelector('#lobby .lbSide');if(sd&&!$('lsPromo')){const b=document.createElement('button');b.id='lsPromo';b.className='g1';b.innerHTML='<span class="ic" style="background:linear-gradient(180deg,#ff5f6d,#c2185b)">🎬</span><span>PROMO</span>';b.onclick=promoFromLobby;sd.prepend(b);}}catch(e){}}
 if(/promo/i.test(location.hash)&&isAdmin()){const _pi=setInterval(()=>{try{if(started&&M.order&&M.order.length){clearInterval(_pi);setTimeout(startPromo,6000);}}catch(e){}},1000);}
 document.querySelectorAll('#mpTabs button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.t==='shop'){openStore();return;}menuTab=b.dataset.t;renderMenu();}));
 $('mpX').onclick=closeMenu;$('bMenu').onclick=()=>openMenu();
