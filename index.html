@@ -1978,7 +1978,7 @@ const L={
 
 /* ---------- HUD helpers ---------- */
 let toastT=0,toastLast='';
-function toast(why){const msg={field:'Match chal raha hai — maidan mein jaana mana hai!',ticket:'Security: Pehle ticket dikhaiye!',pav:'Pavilion mein peeche ke PAVILION ENTRY darwaze ya players tunnel se jaiye'}[why]||why;if(!msg)return;if(toastT>0&&toastLast===msg)return;toastLast=msg;$('toast').textContent=msg;$('toast').classList.add('on');toastT=2.4;}
+function toast(why){const msg={field:'Match chal raha hai — maidan mein jaana mana hai!',ticket:'Security: Pehle ticket dikhaiye!',pav:'Pavilion mein peeche ke PAVILION ENTRY darwaze ya players tunnel se jaiye'}[why]||why;if(!msg)return;if(toastT>0&&toastLast===msg)return;toastLast=msg;$('toast').textContent=msg;$('toast').classList.add('on');toastT=1.2;}
 function bigFlash(t){const f=$('flash');f.textContent=t;f.classList.remove('go');void f.offsetWidth;f.classList.add('go');}
 
 /* ---------- match ---------- */
