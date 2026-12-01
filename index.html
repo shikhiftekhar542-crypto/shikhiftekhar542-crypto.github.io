@@ -1649,7 +1649,7 @@ function ik(tx,ty,tz,L1,L2){const len=Math.hypot(tx,ty,tz)||1e-6,d=Math.min(len,
   const e=-Math.acos(clamp((d*d-L1*L1-L2*L2)/(2*L1*L2),-1,1)),y=-L1-L2*Math.cos(e),z=-L2*Math.sin(e);
   const az=Math.asin(clamp(-tx/y,-1,1)),Y=y*Math.cos(az);return [Math.atan2(tz,ty)-Math.atan2(z,Y),az,e];}
 const _mhs=new THREE.Matrix4(),_mst=new THREE.Matrix4(),_vX=new THREE.Vector3(),_vY=new THREE.Vector3(),_vZ=new THREE.Vector3(),_vT=new THREE.Vector3(),_p2=new THREE.Vector3(),_q2=new THREE.Quaternion(),_s2=new THREE.Vector3();
-const STB={tx:-0.28,ty:0.012,tz:0.22,vx:0.40,vy:1,vz:-0.08,len:0.85,rx:-0.3,ry:0.02,rz:0.16,rax:0.6,raz:-0.45};
+const STB={tx:-0.2,ty:0.012,tz:0.42,vx:0.30,vy:1,vz:-0.15,len:0.85,rx:-0.3,ry:0.02,rz:0.16,rax:0.6,raz:-0.45};
 function gripBat(u,c,tap=0){const R=u.R,bp=u.batP,f=clamp(-c.bz/2.3,0,1),g2=clamp((c.bz-0.6)/2.4,0,1),run=u.moving,w=run?0:(u.stw||0);
   if(run)bp.position.set(STB.rx,STB.ry,STB.rz);else bp.position.set(-0.02-0.16*f+0.2*g2,0.0+0.45*f+0.48*g2,0.2-0.04*f-0.06*g2);
   bp.rotation.set(run?STB.rax:c.bx,0,run?STB.raz:c.bz);
