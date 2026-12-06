@@ -478,18 +478,6 @@ body.kh #joy,body.kh #btns,body.kh #fab,body.kh #pred,body.kh #catchBtn,body.kh 
 <div class="rot"><button id="ccL">⟲</button><button id="ccZ">🔍</button><button id="ccR">⟳</button></div><div class="hint">Ungli se ghumao</div></div>
 <div id="repOv"><div class="lb t"></div><div class="lb b"></div><div class="bdg"><i></i>REPLAY</div><div class="slw">SLOW MOTION</div><div class="k" id="repK">ACTION REPLAY</div><button id="repSk">Chhodo ✕</button><div class="fla"></div></div>
 <div id="bwl"><div class="bx"><h3>Captain: agla over kisko?</h3><p>Ek bowler lagatar do over nahi daal sakta. Har bowler zyada se zyada <span id="bwlM">4</span> over.</p><div id="bwlL"></div></div></div>
-<div id="introV" style="position:fixed;inset:0;z-index:2147483647;background:#000;display:flex;align-items:center;justify-content:center;visibility:visible !important"><video id="introVid" src="intro.mp4" playsinline webkit-playsinline preload="auto" style="width:100%;height:100%;object-fit:cover"></video></div>
-<script>/* shuru ka intro video (game ka hi edit) — tap karo to aage */
-(function(){var box=document.getElementById('introV'),v=document.getElementById('introVid'),done=false;
- function end(){if(done)return;done=true;try{v.pause();}catch(e){}box.style.transition='opacity .35s';box.style.opacity='0';setTimeout(function(){box.remove();},380);
-  var a=document.getElementById('spl1'),b=document.getElementById('spl2');}
- window.__introEnd=end;
- box.addEventListener('pointerdown',function(e){e.stopPropagation();end();},true);
- box.addEventListener('touchstart',function(e){e.stopPropagation();if(e.cancelable)e.preventDefault();end();},{capture:true,passive:false});
- v.addEventListener('ended',end);v.addEventListener('error',end);
- var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;var q=v.play();if(q&&q.catch)q.catch(end);});
- setTimeout(end,14000);
-})();</script>
 <div class="spl on" id="spl1">
   <div class="pill"><div class="av"></div><div><b id="splHi">Namaste! Darshak</b><span id="splLv">Naya Fan</span></div></div>
   <h2>FOLLOW KARO</h2>
