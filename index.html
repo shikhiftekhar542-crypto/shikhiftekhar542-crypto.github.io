@@ -4,10 +4,21 @@
 <script>/*PASSGATE*/(function(){
 var H="279525672";
 function h(s){var x=5381;for(var i=0;i<s.length;i++)x=((x<<5)+x+s.charCodeAt(i))|0;return String(x);}
+if(location.protocol.indexOf("http")!==0)return;
+var online=navigator.onLine!==false;
+if(online){try{var q=new XMLHttpRequest();q.open("HEAD",location.pathname+"?_="+Date.now(),false);q.send();if(q.status===0||q.status>=500)online=false;}catch(e){online=false;}}
 var ok=false;try{ok=localStorage.getItem("gk")===H;}catch(e){}
-if(ok)return;
+if(online&&ok)return;
 try{window.stop();}catch(e){}
-document.documentElement.innerHTML='<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cricket Darshak 3D</title></head><body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#061230;color:#fff;font-family:sans-serif;text-align:center"><div style="padding:24px;max-width:320px;width:100%"><h2 style="margin:0 0 6px">Cricket Darshak 3D</h2><p style="opacity:.8;margin:0 0 16px">Password daalo</p><input id="gkp" type="password" autocomplete="off" style="width:100%;box-sizing:border-box;padding:12px;font-size:16px;border-radius:8px;border:0"><button id="gkb" style="margin-top:12px;width:100%;padding:12px;font-size:16px;border:0;border-radius:8px;background:#ffb300;font-weight:700">Khologe</button><p id="gke" style="color:#ff8a80;min-height:20px"></p></div></body>';
+var css='margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#061230;color:#fff;font-family:sans-serif;text-align:center';
+var bt='margin-top:12px;width:100%;padding:12px;font-size:16px;border:0;border-radius:8px;background:#ffb300;font-weight:700';
+var head='<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cricket Darshak 3D</title></head>';
+if(!online){
+document.documentElement.innerHTML=head+'<body style="'+css+'"><div style="padding:24px;max-width:320px;width:100%"><h2 style="margin:0 0 8px">Aap offline ho</h2><p style="opacity:.8;margin:0 0 16px">Internet chalu karke Retry dabao</p><button id="gkr" style="'+bt+'">Retry</button></div></body>';
+document.getElementById("gkr").addEventListener("click",function(){location.reload();});
+window.addEventListener("online",function(){location.reload();});
+return;}
+document.documentElement.innerHTML=head+'<body style="'+css+'"><div style="padding:24px;max-width:320px;width:100%"><h2 style="margin:0 0 6px">Cricket Darshak 3D</h2><p style="opacity:.8;margin:0 0 16px">Password daalo</p><input id="gkp" type="password" autocomplete="off" style="width:100%;box-sizing:border-box;padding:12px;font-size:16px;border-radius:8px;border:0"><button id="gkb" style="'+bt+'">Khologe</button><p id="gke" style="color:#ff8a80;min-height:20px"></p></div></body>';
 function go(){var v=document.getElementById("gkp").value;if(h(v)===H){try{localStorage.setItem("gk",H);}catch(e){}location.reload();}else{document.getElementById("gke").textContent="Galat password";}}
 document.getElementById("gkb").addEventListener("click",go);
 document.getElementById("gkp").addEventListener("keydown",function(e){if(e.key==="Enter")go();});
