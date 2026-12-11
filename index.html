@@ -1,6 +1,17 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
+<script>/*PASSGATE*/(function(){
+var H="279525672";
+function h(s){var x=5381;for(var i=0;i<s.length;i++)x=((x<<5)+x+s.charCodeAt(i))|0;return String(x);}
+var ok=false;try{ok=localStorage.getItem("gk")===H;}catch(e){}
+if(ok)return;
+try{window.stop();}catch(e){}
+document.documentElement.innerHTML='<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cricket Darshak 3D</title></head><body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#061230;color:#fff;font-family:sans-serif;text-align:center"><div style="padding:24px;max-width:320px;width:100%"><h2 style="margin:0 0 6px">Cricket Darshak 3D</h2><p style="opacity:.8;margin:0 0 16px">Password daalo</p><input id="gkp" type="password" autocomplete="off" style="width:100%;box-sizing:border-box;padding:12px;font-size:16px;border-radius:8px;border:0"><button id="gkb" style="margin-top:12px;width:100%;padding:12px;font-size:16px;border:0;border-radius:8px;background:#ffb300;font-weight:700">Khologe</button><p id="gke" style="color:#ff8a80;min-height:20px"></p></div></body>';
+function go(){var v=document.getElementById("gkp").value;if(h(v)===H){try{localStorage.setItem("gk",H);}catch(e){}location.reload();}else{document.getElementById("gke").textContent="Galat password";}}
+document.getElementById("gkb").addEventListener("click",go);
+document.getElementById("gkp").addEventListener("keydown",function(e){if(e.key==="Enter")go();});
+})();</script>
 <script>window.__b64=function(x){var b=atob(x),n=b.length,u=new Uint8Array(n);for(var i=0;i<n;i++)u[i]=b.charCodeAt(i);return u;};</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
