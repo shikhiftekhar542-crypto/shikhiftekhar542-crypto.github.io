@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cricket Darshak 3D - Aapki Raay</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0b1026;color:#eef1ff;line-height:1.45;padding:0 0 40px}
+header{background:linear-gradient(120deg,#ff7a00,#e5306f 55%,#8e2bd6);padding:22px 18px 20px;text-align:center}
+header h1{font-size:22px;letter-spacing:.3px}
+header p{font-size:14px;opacity:.92;margin-top:6px}
+main{max-width:560px;margin:0 auto;padding:14px}
+.sec{font-size:13px;font-weight:800;letter-spacing:1.2px;color:#ffc83d;margin:22px 4px 0;text-transform:uppercase}
+.q{background:#141b3d;border:1px solid #26305e;border-radius:14px;padding:14px 14px 12px;margin-top:12px}
+.q h2{font-size:15.5px;font-weight:700;margin-bottom:10px}
+.q h2 small{font-weight:400;color:#9aa4d6;font-size:12.5px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:flex;align-items:center;gap:7px;background:#1c2550;border:1.5px solid #2d3870;border-radius:10px;padding:9px 11px;font-size:14px;cursor:pointer;flex:1 1 46%;min-height:44px}
+.opts label:has(input:checked){border-color:#ffc83d;background:#2a2c45}
+.opts input{accent-color:#ffc83d;width:18px;height:18px;flex:none}
+.stars{display:flex;gap:6px;justify-content:center}
+.stars button{background:none;border:0;font-size:34px;cursor:pointer;filter:grayscale(1) opacity(.45);padding:2px}
+.stars button.on{filter:none}
+.scale{display:flex;gap:4px}
+.scale button{flex:1;background:#1c2550;border:1.5px solid #2d3870;border-radius:8px;color:#eef1ff;font-size:14px;font-weight:700;padding:10px 0;cursor:pointer}
+.scale button.on{background:#ffc83d;color:#1a1300;border-color:#ffc83d}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:#9aa4d6;margin-top:5px}
+input[type=text],textarea{width:100%;background:#0f1533;border:1.5px solid #2d3870;border-radius:10px;color:#fff;font:inherit;font-size:15px;padding:11px}
+textarea{min-height:78px;resize:vertical}
+input[type=text]:focus,textarea:focus{outline:none;border-color:#ffc83d}
+.btn{display:block;width:100%;margin-top:12px;border:0;border-radius:14px;font-size:18px;font-weight:800;padding:15px;cursor:pointer}
+.send{margin-top:20px;background:linear-gradient(120deg,#22c55e,#16a34a);color:#fff}
+.insta{margin-top:20px;background:linear-gradient(120deg,#feda75,#fa7e1e 30%,#d62976 60%,#962fbf);color:#fff}
+.wa{background:#25d366;color:#062b14;font-size:16px}
+.copy{background:#1c2550;color:#eef1ff;border:1.5px solid #2d3870;font-size:15px;font-weight:600}
+.msg{color:#ffd76a;font-size:14px;text-align:center;margin-top:10px;min-height:18px}
+.saved{font-size:12.5px;color:#8fe3a8;text-align:center;margin-top:10px}
+.howto{display:none;background:#1f2a12;border:1.5px solid #5f8f2e;border-radius:14px;padding:14px;margin-top:14px;font-size:14.5px}
+.howto b{color:#c7ff8a}
+.reset{background:none;border:0;color:#9aa4d6;text-decoration:underline;font-size:13px;margin:16px auto 0;display:block;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+  <h1>🏏 Cricket Darshak 3D</h1>
+  <p>Aapki raay se game aur badhiya banega! 2 minute lagenge 🙏</p>
+</header>
+<main>
+
+  <p class="sec">Aapke baare me</p>
+  <div class="q"><h2>1. Aapka naam ya Instagram ID <small>(chaho to khaali chhodo)</small></h2>
+    <input type="text" data-k="naam" placeholder="Jaise: @rahul_07"></div>
+
+  <div class="q"><h2>2. Aapka phone kaun sa hai?</h2>
+    <input type="text" data-k="phone" placeholder="Jaise: Redmi Note 12, iPhone 13"></div>
+
+  <div class="q"><h2>3. Game kahan khela?</h2>
+    <div class="opts" data-k="kahan" data-type="radio">
+      <label><input type="radio" value="Play Store app">📱 Play Store app</label>
+      <label><input type="radio" value="Website (link se)">🌐 Website (link se)</label>
+    </div></div>
+
+  <div class="q"><h2>4. Cricket game kitne khelte ho?</h2>
+    <div class="opts" data-k="cricketgame" data-type="radio">
+      <label><input type="radio" value="Bahut (roz)">🔥 Bahut, roz</label>
+      <label><input type="radio" value="Kabhi kabhi">🙂 Kabhi kabhi</label>
+      <label><input type="radio" value="Pehli baar">🆕 Pehli baar</label>
+    </div></div>
+
+  <p class="sec">Game kaisa laga</p>
+  <div class="q"><h2>5. Game kaisa laga?</h2>
+    <div class="stars" data-k="stars"></div></div>
+
+  <div class="q"><h2>6. Aapke phone pe game kaisa chala?</h2>
+    <div class="opts" data-k="chala" data-type="radio">
+      <label><input type="radio" value="Ekdum smooth">😎 Ekdum smooth</label>
+      <label><input type="radio" value="Thoda lag">🙂 Thoda lag</label>
+      <label><input type="radio" value="Bahut lag/atakta hai">😣 Bahut lag / atakta</label>
+      <label><input type="radio" value="Khula hi nahi">❌ Khula hi nahi</label>
+    </div></div>
+
+  <div class="q"><h2>7. Game khulne (loading) me kitna time laga?</h2>
+    <div class="opts" data-k="loading" data-type="radio">
+      <label><input type="radio" value="Jaldi (10 sec se kam)">⚡ Jaldi</label>
+      <label><input type="radio" value="Thoda (10-30 sec)">⏳ Thoda (10–30 sec)</label>
+      <label><input type="radio" value="Bahut der">🐢 Bahut der</label>
+    </div></div>
+
+  <div class="q"><h2>8. Graphics (dikhne me) kaise lage?</h2>
+    <div class="opts" data-k="graphics" data-type="radio">
+      <label><input type="radio" value="Zabardast">🤩 Zabardast</label>
+      <label><input type="radio" value="Theek">👍 Theek</label>
+      <label><input type="radio" value="Kamzor">👎 Kamzor</label>
+    </div></div>
+
+  <div class="q"><h2>9. Khelna (controls) aasaan tha?</h2>
+    <div class="opts" data-k="controls" data-type="radio">
+      <label><input type="radio" value="Haan, aasaan">👌 Haan, aasaan</label>
+      <label><input type="radio" value="Thoda samajhna pada">🤔 Thoda samajhna pada</label>
+      <label><input type="radio" value="Samajh nahi aaya">😕 Samajh nahi aaya</label>
+    </div></div>
+
+  <div class="q"><h2>10. Sabse achhi cheez kya lagi? <small>(jitne chahe tick karo)</small></h2>
+    <div class="opts" data-k="achha" data-type="checkbox">
+      <label><input type="checkbox" value="Stadium">🏟️ Stadium</label>
+      <label><input type="checkbox" value="Darshak mode">👀 Darshak mode</label>
+      <label><input type="checkbox" value="Batting">🏏 Batting</label>
+      <label><input type="checkbox" value="Bowling">🎯 Bowling</label>
+      <label><input type="checkbox" value="Commentary/awaaz">🎙️ Commentary / awaaz</label>
+      <label><input type="checkbox" value="Jersey/store">👕 Jersey / store</label>
+    </div></div>
+
+  <div class="q"><h2>11. Darshak mode (stadium me baith ke match dekhna) kaisa laga?</h2>
+    <div class="opts" data-k="darshak" data-type="radio">
+      <label><input type="radio" value="Bahut maza aaya">🤩 Bahut maza</label>
+      <label><input type="radio" value="Theek hai">👍 Theek hai</label>
+      <label><input type="radio" value="Boring">😴 Boring</label>
+      <label><input type="radio" value="Khela nahi">🤷 Khela nahi</label>
+    </div></div>
+
+  <div class="q"><h2>12. Game me kya faltu ya bekaar laga?</h2>
+    <textarea data-k="faltu" placeholder="Jo pasand nahi aaya, khul ke likho"></textarea></div>
+
+  <div class="q"><h2>13. Ads kaise lage?</h2>
+    <div class="opts" data-k="ads" data-type="radio">
+      <label><input type="radio" value="Theek hain">👍 Theek hain</label>
+      <label><input type="radio" value="Bahut zyada">😤 Bahut zyada</label>
+      <label><input type="radio" value="Ad aaya hi nahi">🤷 Aaya hi nahi</label>
+    </div></div>
+
+  <p class="sec">Aage kya chahiye</p>
+  <div class="q"><h2>14. Game me aur kya chahiye? <small>(jitne chahe tick karo)</small></h2>
+    <div class="opts" data-k="chahiye" data-type="checkbox">
+      <label><input type="checkbox" value="Career mode (gully se India team tak)">🏆 Career mode (gully se India tak)</label>
+      <label><input type="checkbox" value="Khud batting-bowling zyada">🏏 Khud batting/bowling zyada</label>
+      <label><input type="checkbox" value="Doston ke saath online match">👥 Doston ke saath online</label>
+      <label><input type="checkbox" value="IPL jaisi league/tournament">🎉 IPL jaisi league</label>
+      <label><input type="checkbox" value="Apna khiladi banana">🧑 Apna khiladi banana</label>
+      <label><input type="checkbox" value="Leaderboard/ranking">📊 Leaderboard / ranking</label>
+      <label><input type="checkbox" value="Aur stadium/shahar">🗺️ Aur stadium / shahar</label>
+      <label><input type="checkbox" value="Gully cricket">🏘️ Gully cricket</label>
+      <label><input type="checkbox" value="Test match">⚪ Test match</label>
+      <label><input type="checkbox" value="Mahila cricket">👩 Mahila cricket</label>
+    </div></div>
+
+  <div class="q"><h2>15. Sabse pehle kaun si 1 cheez aani chahiye?</h2>
+    <input type="text" data-k="pehle" placeholder="Jaise: career mode"></div>
+
+  <div class="q"><h2>16. Kaun si team ya stadium game me chahiye?</h2>
+    <input type="text" data-k="team" placeholder="Jaise: Wankhede, CSK, Mumbai..."></div>
+
+  <div class="q"><h2>17. Naam "Cricket Darshak 3D" kaisa hai?</h2>
+    <div class="opts" data-k="naamgame" data-type="radio">
+      <label><input type="radio" value="Achha hai, yahi rakho">👍 Yahi rakho</label>
+      <label><input type="radio" value="Badlo">✏️ Badlo</label>
+    </div>
+    <input type="text" data-k="naya" placeholder="Naya naam sujhao (agar koi ho)" style="margin-top:10px"></div>
+
+  <div class="q"><h2>18. Kitna khelenge?</h2>
+    <div class="opts" data-k="kitna" data-type="radio">
+      <label><input type="radio" value="Roz">📅 Roz</label>
+      <label><input type="radio" value="Hafte me 2-3 baar">🗓️ Hafte me 2–3 baar</label>
+      <label><input type="radio" value="Kabhi kabhi">🙂 Kabhi kabhi</label>
+      <label><input type="radio" value="Shayad nahi">👋 Shayad nahi</label>
+    </div></div>
+
+  <div class="q"><h2>19. Jersey/cheezein lene ke liye sikke kharidoge?</h2>
+    <div class="opts" data-k="paisa" data-type="radio">
+      <label><input type="radio" value="Haan, ₹49 tak">💰 Haan, ₹49 tak</label>
+      <label><input type="radio" value="Haan, ₹99 ya zyada">💎 ₹99 ya zyada</label>
+      <label><input type="radio" value="Sirf ad dekh ke free">📺 Sirf ad dekh ke</label>
+      <label><input type="radio" value="Nahi">🙅 Nahi</label>
+    </div></div>
+
+  <div class="q"><h2>20. Doston ko ye game batayenge? <small>(0 = bilkul nahi, 10 = pakka)</small></h2>
+    <div class="scale" data-k="batayenge"></div>
+    <div class="ends"><span>Nahi</span><span>Pakka</span></div></div>
+
+  <div class="q"><h2>21. Aur kuch kehna hai?</h2>
+    <textarea data-k="aur" placeholder="Koi bhi idea ya shikayat"></textarea></div>
+
+  <button class="btn send" id="send">✅ Jawab bhejo</button>
+  <div class="howto" id="done">🙏 <b>Shukriya! Aapke jawab pahunch gaye.</b><br>Kuch badalna ho to upar badal ke dobara "Jawab bhejo" daba sakte ho.</div>
+  <p class="msg" id="msg"></p>
+  <p class="saved">💾 Aapke jawab is phone me save rehte hain. Dobara kholo to waise hi milenge.</p>
+  <button class="reset" id="reset">Sab saaf karke naya bharo</button>
+</main>
+
+<script>
+const MAIL='artwithiftekhar@gmail.com', KEY='cd3d_raay_v1';
+const D=(()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}})();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+// text
+document.querySelectorAll('input[type=text][data-k],textarea[data-k]').forEach(e=>{if(D[e.dataset.k])e.value=D[e.dataset.k];e.addEventListener('input',()=>{D[e.dataset.k]=e.value;save();});});
+// radio / checkbox
+document.querySelectorAll('.opts[data-k]').forEach(g=>{const k=g.dataset.k,multi=g.dataset.type==='checkbox';
+  g.querySelectorAll('input').forEach(i=>{i.name=k;if(multi?(D[k]||[]).includes(i.value):D[k]===i.value)i.checked=true;
+    i.addEventListener('change',()=>{D[k]=multi?[...g.querySelectorAll('input:checked')].map(x=>x.value):i.value;save();});});});
+// stars
+document.querySelectorAll('.stars[data-k]').forEach(S=>{const k=S.dataset.k;const paint=()=>[...S.children].forEach((c,j)=>c.classList.toggle('on',j<(D[k]||0)));
+  for(let i=1;i<=5;i++){const b=document.createElement('button');b.type='button';b.textContent='⭐';b.setAttribute('aria-label',i+' star');b.onclick=()=>{D[k]=i;save();paint();};S.appendChild(b);}paint();});
+// 0-10 scale
+document.querySelectorAll('.scale[data-k]').forEach(S=>{const k=S.dataset.k;const paint=()=>[...S.children].forEach((c,j)=>c.classList.toggle('on',D[k]===j));
+  for(let i=0;i<=10;i++){const b=document.createElement('button');b.type='button';b.textContent=i;b.onclick=()=>{D[k]=i;save();paint();};S.appendChild(b);}paint();});
+if(D._sent)addEventListener('load',()=>{document.getElementById('done').style.display='block';document.getElementById('send').textContent='✅ Pehle bhej chuke ho (badal ke dobara bhej sakte ho)';});
+
+const g=k=>{const x=D[k];return (x===undefined||x===''||(Array.isArray(x)&&!x.length))?'-':x;};
+const list=k=>Array.isArray(D[k])&&D[k].length?'\n'+D[k].map(x=>'  • '+x).join('\n'):' -';
+function build(){return ['🏏 Cricket Darshak 3D - Raay',
+  'Naam/ID: '+g('naam'),'Phone: '+g('phone'),'Kahan khela: '+g('kahan'),'Cricket game khelte: '+g('cricketgame'),
+  'Game kaisa laga: '+(D.stars?'⭐'.repeat(D.stars)+' ('+D.stars+'/5)':'-'),
+  'Phone pe chala: '+g('chala'),'Loading: '+g('loading'),'Graphics: '+g('graphics'),'Controls: '+g('controls'),
+  'Achha laga:'+list('achha'),'Darshak mode: '+g('darshak'),'Faltu laga: '+g('faltu'),'Ads: '+g('ads'),
+  'Aur kya chahiye:'+list('chahiye'),'Sabse pehle: '+g('pehle'),'Team/stadium: '+g('team'),
+  'Game ka naam: '+g('naamgame')+(D.naya?' | Naya naam: '+D.naya:''),
+  'Kitna khelenge: '+g('kitna'),'Sikke kharidoge: '+g('paisa'),
+  'Doston ko batayenge: '+(D.batayenge===undefined?'-':D.batayenge+'/10'),'Aur: '+g('aur')].join('\n');}
+const msg=t=>document.getElementById('msg').textContent=t;
+function ok(){if(!D.stars&&!D.chala&&!D.darshak){msg('Kam se kam 2-3 sawal ka jawab de do 🙏');return false;}msg('');return true;}
+const LABEL={naam:'Naam/ID',phone:'Phone',kahan:'Kahan khela',cricketgame:'Cricket game khelte',stars:'Game kaisa laga (5 me se)',chala:'Phone pe chala',loading:'Loading',graphics:'Graphics',controls:'Controls',achha:'Achha laga',darshak:'Darshak mode',faltu:'Faltu laga',ads:'Ads',chahiye:'Aur kya chahiye',pehle:'Sabse pehle',team:'Team/stadium',naamgame:'Game ka naam',naya:'Naya naam',kitna:'Kitna khelenge',paisa:'Sikke kharidoge',batayenge:'Doston ko batayenge (10 me se)',aur:'Aur'};
+document.getElementById('send').onclick=async()=>{if(!ok())return;const B=document.getElementById('send');B.disabled=true;B.textContent='⏳ Bhej rahe hain...';
+  const body={_subject:'🏏 Cricket Darshak raay - '+(D.naam||'bina naam'),_template:'table',_captcha:'false'};
+  for(const k in LABEL){const x=D[k];body[LABEL[k]]=(x===undefined||x==='')?'-':Array.isArray(x)?(x.join(', ')||'-'):String(x);}
+  try{const r=await fetch('https://formsubmit.co/ajax/'+MAIL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)});
+    if(!r.ok)throw 0;D._sent=Date.now();save();document.getElementById('done').style.display='block';msg('');B.textContent='✅ Bhej diya! (dobara bhejna ho to dabao)';}
+  catch(e){B.textContent='✅ Jawab bhejo';msg('Internet check karke dobara try karo 🙏');}
+  B.disabled=false;};
+document.getElementById('reset').onclick=()=>{if(confirm('Saare jawab mita dein?')){try{localStorage.removeItem(KEY)}catch(e){}location.reload();}};
+</script>
+</body>
+</html>
